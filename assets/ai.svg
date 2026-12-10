@@ -1,4 +1,93 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="272" viewBox="0 0 1200 272" role="img" aria-label="AI workflow: orchestration, context design, implementation, testing and security review"><defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#081428"/><stop offset="1" stop-color="#163A73"/></linearGradient><pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#438CFF" opacity=".12"/></pattern></defs><rect width="1200" height="272" rx="15" fill="url(#bg)" stroke="#337BDC"/><rect width="1200" height="272" rx="15" fill="url(#dots)"/><text x="32" y="43" font-family="Consolas,monospace" font-size="18" letter-spacing="2" fill="#94C5FF">AI // ENGINEERING WORKFLOW</text><line x1="32" y1="61" x2="1168" y2="61" stroke="#2F5A93"/><g transform="translate(32 82)"><rect width="269" height="149" rx="12" fill="#0B1D3B" stroke="#3779D6"/><rect x="16" y="17" width="8" height="8" fill="#D64862"/><text x="33" y="26" fill="#E8F1FF" font-family="Consolas,monospace" font-size="18" font-weight="bold">01 / ORCHESTRATE</text><line x1="17" y1="44" x2="250" y2="44" stroke="#355E9C"/><text x="17" y="78" fill="#B9D7FF" font-family="Arial,sans-serif" font-size="17">Plan tasks &amp; agents</text><text x="17" y="107" fill="#B9D7FF" font-family="Arial,sans-serif" font-size="17">Compare model outputs</text><rect x="17" y="127" width="52" height="3" rx="1" fill="#287CFA" opacity=".7"/></g>
-<g transform="translate(319 82)"><rect width="269" height="149" rx="12" fill="#0B1D3B" stroke="#3779D6"/><rect x="16" y="17" width="8" height="8" fill="#D64862"/><text x="33" y="26" fill="#E8F1FF" font-family="Consolas,monospace" font-size="18" font-weight="bold">02 / CONTEXT</text><line x1="17" y1="44" x2="250" y2="44" stroke="#355E9C"/><text x="17" y="78" fill="#B9D7FF" font-family="Arial,sans-serif" font-size="17">Prompt &amp; scope design</text><text x="17" y="107" fill="#B9D7FF" font-family="Arial,sans-serif" font-size="17">Constraints and iteration</text><rect x="17" y="127" width="52" height="3" rx="1" fill="#287CFA" opacity=".7"/></g>
-<g transform="translate(606 82)"><rect width="269" height="149" rx="12" fill="#0B1D3B" stroke="#3779D6"/><rect x="16" y="17" width="8" height="8" fill="#D64862"/><text x="33" y="26" fill="#E8F1FF" font-family="Consolas,monospace" font-size="18" font-weight="bold">03 / BUILD</text><line x1="17" y1="44" x2="250" y2="44" stroke="#355E9C"/><text x="17" y="78" fill="#B9D7FF" font-family="Arial,sans-serif" font-size="17">Coding &amp; debugging</text><text x="17" y="107" fill="#B9D7FF" font-family="Arial,sans-serif" font-size="17">Refactor and integrate</text><rect x="17" y="127" width="52" height="3" rx="1" fill="#287CFA" opacity=".7"/></g>
-<g transform="translate(893 82)"><rect width="269" height="149" rx="12" fill="#0B1D3B" stroke="#3779D6"/><rect x="16" y="17" width="8" height="8" fill="#D64862"/><text x="33" y="26" fill="#E8F1FF" font-family="Consolas,monospace" font-size="18" font-weight="bold">04 / VERIFY</text><line x1="17" y1="44" x2="250" y2="44" stroke="#355E9C"/><text x="17" y="78" fill="#B9D7FF" font-family="Arial,sans-serif" font-size="17">Tests and code review</text><text x="17" y="107" fill="#B9D7FF" font-family="Arial,sans-serif" font-size="17">Security-minded checks</text><rect x="17" y="127" width="52" height="3" rx="1" fill="#287CFA" opacity=".7"/></g><text x="1167" y="257" text-anchor="end" font-family="Consolas,monospace" font-size="12" fill="#89A9DD">RZY / AI SPECIALIST</text></svg>
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="355" viewBox="0 0 1200 355" role="img" aria-labelledby="title desc">
+<title id="title">AI Engineering Workflow — Industrial Assembly</title>
+<desc id="desc">Four engineering steps, orchestration, context, build, verification; animated mechanical gear, conveyor and verification slider. Content is unchanged.</desc>
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#060F21"/><stop offset=".6" stop-color="#102954"/><stop offset="1" stop-color="#0B1833"/></linearGradient>
+  <linearGradient id="steel" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#16417C"/><stop offset=".36" stop-color="#102B57"/><stop offset="1" stop-color="#0B1A34"/></linearGradient>
+  <linearGradient id="sapphire" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#205CC0"/><stop offset="1" stop-color="#55A2FF"/></linearGradient>
+  <linearGradient id="crimson" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#9B294E"/><stop offset="1" stop-color="#E44C68"/></linearGradient>
+  <pattern id="brushed" width="12" height="12" patternUnits="userSpaceOnUse"><path d="M0 12L12 0" stroke="#5A8BD0" stroke-width=".5" opacity=".08"/></pattern>
+  <clipPath id="bound"><rect width="1200" height="355" rx="10"/></clipPath>
+  <style><![CDATA[
+     @media (prefers-reduced-motion:reduce){.conveyor{animation:none!important}}
+     .conveyor{animation:conveyor 4.8s linear infinite}
+     @keyframes conveyor{to{stroke-dashoffset:-110}}
+  ]]></style>
+</defs>
+<g clip-path="url(#bound)">
+  <rect width="1200" height="355" fill="url(#bg)"/>
+  <rect width="1200" height="355" fill="url(#brushed)"/>
+  <!-- structural frame and header -->
+  <path d="M0 1H1200V354H0Z" stroke="#2764B5" stroke-width="2" fill="none"/>
+  <path d="M0 1H208" stroke="#D83B59" stroke-width="5"/>
+  <path d="M25 63H1174" stroke="#3562A2" stroke-width="1"/>
+  <text x="30" y="42" font-family="Consolas,monospace" font-size="18" letter-spacing="2" fill="#A9CDFF">AI // ENGINEERING WORKFLOW</text>
+  <g transform="translate(1055 31)">
+    <path d="M0 0H109" stroke="#1E528E" stroke-width="2"/>
+    <rect x="0" y="-5" width="27" height="10" fill="#D83B59"/>
+    <rect x="36" y="-5" width="27" height="10" fill="#327DE0"/>
+    <rect x="72" y="-5" width="27" height="10" fill="#327DE0"/>
+  </g>
+  <!-- 01: left large structural plate (not a card) -->
+  <path d="M28 81H322L361 119V320H28Z" fill="url(#steel)" stroke="#3779C6" stroke-width="2"/>
+  <path d="M322 81V119H361" fill="none" stroke="#264C86" stroke-width="2"/>
+  <path d="M28 90V215" stroke="#D83B59" stroke-width="8"/>
+  <path d="M47 105H306" stroke="#4D98F4" stroke-width="3"/>
+  <text x="52" y="168" font-family="Inter,Arial,sans-serif" font-size="73" font-weight="900" fill="#4C99EF">01</text>
+  <text x="51" y="202" font-family="Consolas,monospace" font-size="22" font-weight="700" fill="#F0F5FF">ORCHESTRATE</text>
+  <text x="51" y="241" font-family="Arial,sans-serif" font-size="20" fill="#C7DEFF">Plan tasks &amp; agents</text>
+  <text x="51" y="272" font-family="Arial,sans-serif" font-size="20" fill="#C7DEFF">Compare model outputs</text>
+  <rect x="52" y="289" width="128" height="4" fill="#327FE9"/>
+  <g transform="translate(316 281)">
+    <g class="gear-rotation"><polygon points="0.00,-22.00 3.38,-27.80 6.70,-27.19 7.80,-20.57 10.22,-19.48 15.91,-23.04 18.57,-20.96 16.47,-14.59 18.11,-12.50 24.79,-13.01 26.18,-9.93 21.36,-5.26 21.84,-2.65 28.00,0.00 27.80,3.38 21.36,5.26 20.57,7.80 24.79,13.01 23.04,15.91 16.47,14.59 14.59,16.47 15.91,23.04 13.01,24.79 7.80,20.57 5.26,21.36 3.38,27.80 -0.00,28.00 -2.65,21.84 -5.26,21.36 -9.93,26.18 -13.01,24.79 -12.50,18.11 -14.59,16.47 -20.96,18.57 -23.04,15.91 -19.48,10.22 -20.57,7.80 -27.19,6.70 -27.80,3.38 -22.00,0.00 -21.84,-2.65 -27.19,-6.70 -26.18,-9.93 -19.48,-10.22 -18.11,-12.50 -20.96,-18.57 -18.57,-20.96 -12.50,-18.11 -10.22,-19.48 -9.93,-26.18 -6.70,-27.19 -2.65,-21.84" fill="#12396F" stroke="#68B5FF" stroke-width="2.1" stroke-linejoin="round"/>
+      <circle r="20" fill="#0C1A32" stroke="#3876CA" stroke-width="2.1"/>
+      <path d="M-15 -11L15 11M-15 11L15 -11" stroke="#3565A3" stroke-width="5"/>
+      <circle r="7" fill="#1B4B8E" stroke="#68B5FF" stroke-width="2"/>
+      <circle r="3.3" fill="#A6D2FF"/>
+      <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="4.8s" repeatCount="indefinite"/>
+    </g></g>
+  <!-- 02: compact upper metal bay -->
+  <path d="M379 81H728L751 103V196H379Z" fill="#0A1B37" stroke="#3879C7" stroke-width="2"/>
+  <path d="M379 81H647" stroke="#D83B59" stroke-width="6"/>
+  <path d="M727 82V104H749" fill="none" stroke="#2B63B3" stroke-width="2"/>
+  <text x="402" y="124" font-family="Inter,Arial,sans-serif" font-size="37" font-weight="900" fill="#E64F6B">02</text>
+  <text x="475" y="124" font-family="Consolas,monospace" font-size="23" font-weight="700" fill="#F1F5FF">CONTEXT</text>
+  <text x="402" y="158" font-family="Arial,sans-serif" font-size="20" fill="#C7DEFF">Prompt &amp; scope design</text>
+  <text x="402" y="185" font-family="Arial,sans-serif" font-size="20" fill="#C7DEFF">Constraints and iteration</text>
+  <!-- central mechanical separator / guide, part of structure -->
+  <rect x="385" y="199" width="362" height="7" fill="#1B3F72"/>
+  <rect x="454" y="199" width="105" height="7" fill="url(#crimson)"/>
+  <!-- 03: lower metal bay -->
+  <path d="M379 212H751V299L727 322H379Z" fill="#0B2246" stroke="#3779C6" stroke-width="2"/>
+  <path d="M379 212H751" stroke="#397FDF" stroke-width="4"/>
+  <path d="M727 322V298H751" fill="none" stroke="#2B63B3" stroke-width="2"/>
+  <text x="402" y="257" font-family="Inter,Arial,sans-serif" font-size="37" font-weight="900" fill="#73B1FF">03</text>
+  <text x="475" y="257" font-family="Consolas,monospace" font-size="23" font-weight="700" fill="#F1F5FF">BUILD</text>
+  <text x="402" y="290" font-family="Arial,sans-serif" font-size="20" fill="#C7DEFF">Coding &amp; debugging</text>
+  <text x="402" y="315" font-family="Arial,sans-serif" font-size="20" fill="#C7DEFF">Refactor and integrate</text>
+  <!-- 04: verification equipment body -->
+  <path d="M769 81H1171V298L1146 322H769Z" fill="url(#steel)" stroke="#438CE4" stroke-width="2"/>
+  <path d="M769 81H855" stroke="#D83B59" stroke-width="7"/>
+  <path d="M1146 322V298H1171" fill="none" stroke="#3268B4" stroke-width="2"/>
+  <text x="792" y="150" font-family="Inter,Arial,sans-serif" font-size="73" font-weight="900" fill="#4B94EB">04</text>
+  <text x="904" y="150" font-family="Consolas,monospace" font-size="26" font-weight="700" fill="#F1F5FF">VERIFY</text>
+  <text x="792" y="196" font-family="Arial,sans-serif" font-size="20" fill="#C7DEFF">Tests and code review</text>
+  <text x="792" y="226" font-family="Arial,sans-serif" font-size="20" fill="#C7DEFF">Security-minded checks</text>
+  <!-- Real linear actuator along rail: two guide rails + one traveling press head -->
+  <path d="M814 269H1122M814 291H1122" stroke="#3865A1" stroke-width="3"/>
+  <path d="M813 260V302M1122 260V302" stroke="#729EE0" stroke-width="5"/>
+  <rect x="817" y="275" width="300" height="9" fill="#0B1D39" stroke="#2B5693" stroke-width="1"/>
+  <g transform="translate(0 0)">
+    <rect x="837" y="259" width="46" height="47" rx="2" fill="#113E7C" stroke="#78B2FF" stroke-width="3"/>
+    <rect x="852" y="268" width="16" height="28" fill="#D83B59"/>
+    <rect x="833" y="257" width="54" height="5" fill="#2464B1"/>
+    <animateTransform attributeName="transform" type="translate" values="0 0;209 0;0 0" keyTimes="0;0.5;1" calcMode="spline" keySplines=".42 0 .58 1;.42 0 .58 1" dur="4.8s" repeatCount="indefinite"/>
+  </g>
+  <!-- continuous physically shared transport track -->
+  <path d="M30 339H1170" stroke="#0A1930" stroke-width="10"/>
+  <path d="M30 339H1170" stroke="#3779D1" stroke-width="3" stroke-dasharray="24 18" class="conveyor"/>
+  <path d="M30 344H1170" stroke="#174278" stroke-width="2"/>
+  <path d="M28 350H190" stroke="#D83B59" stroke-width="5"/>
+</g>
+</svg>
