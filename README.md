@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="./assets/hero-forward.svg" width="100%" alt="RZY — Fullstack Developer / AI Specialist. Night pixel-art train scene." />
+<img src="./assets/hero-forward.svg" width="100%" alt="RZY — Fullstack Developer / AI Specialist. Animated industrial gearbox." />
 
 ### Fullstack Developer · AI Specialist
 
@@ -59,6 +59,6 @@ I work with **multiple AI models and coding agents** throughout the development 
 
 <div align="center">
 
-<img src="./assets/footer.svg" width="100%" alt="RZY night-scene footer with pixel train" />
+<img src="./assets/footer.svg" width="100%" alt="Animated blue and crimson gear train with crank and piston" />
 
 </div>
