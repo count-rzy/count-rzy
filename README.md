@@ -36,7 +36,7 @@
 
 <div align="center">
 
-<img src="./assets/ai.svg" width="100%" alt="AI workflows, prompt design, AI-assisted coding and validation" />
+<img src="./assets/ai-industrial.svg" width="100%" alt="AI workflows, prompt design, AI-assisted coding and validation" />
 
 </div>
 
