@@ -2,6 +2,10 @@
 
 <img src="./assets/hero-forward.svg" width="100%" alt="RZY — Fullstack Developer / AI Engineering. Animated industrial gearbox." />
 
+<p align="center">
+  <a href="https://count-rzy.github.io/KINETIC-ARCHIVE/"><strong>✦ ENTER MY INTERACTIVE PORTFOLIO ✦</strong></a>
+</p>
+
 <p align="center"><sub>I'm driven by <strong>curiosity</strong>, especially about AI and how things work beneath the surface. I <strong>question assumptions</strong>, <strong>challenge my own ideas</strong>, and change my mind when evidence demands it.</sub></p>
 
 <p align="center"><sub>I don't want to simply use technology - I want to <strong>understand it</strong>, push its boundaries, and eventually <strong>contribute to advancing AI itself</strong>. My goal is to <strong>build things that matter</strong>, not just look impressive.</sub></p>
@@ -80,7 +84,7 @@
 
 <h2 id="rzy-section-04"><img src="./assets/rzy-section-04.svg" width="100%" alt="04 // CONNECT" /></h2>
 
-**[GitHub](https://github.com/count-rzy)** · **[Repositories](https://github.com/count-rzy?tab=repositories)** · **[Telegram](https://t.me/count_rzy)**
+**[Portfolio](https://count-rzy.github.io/KINETIC-ARCHIVE/)** · **[GitHub](https://github.com/count-rzy)** · **[Repositories](https://github.com/count-rzy?tab=repositories)** · **[Telegram](https://t.me/count_rzy)**
 
 <div align="center">
 
