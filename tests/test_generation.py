@@ -72,10 +72,10 @@ class ReadmeTests(unittest.TestCase):
     def test_hero_role_label_matches_readme(self):
         hero=(ROOT/'assets/hero-forward.svg').read_text(encoding='utf-8')
         ET.fromstring(hero)
-        self.assertIn('>AI ENGINEER</text>',hero)
+        self.assertIn('>AI ENGINEERING</text>',hero)
         self.assertNotIn('AI SPECIALIST',hero)
-        self.assertIn('AI engineer',hero)
-        self.assertIn('Fullstack Developer / AI Engineer',README)
+        self.assertIn('AI engineering',hero)
+        self.assertIn('Fullstack Developer / AI Engineering',README)
         self.assertEqual(README.count('hero-forward.svg'),1)
 
     def test_sections_and_banner_preservation(self):
