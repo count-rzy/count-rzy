@@ -47,6 +47,9 @@ AI_BODY = ('**AI-assisted engineering:** I use multiple models for planning, imp
            '**Applied to:** React / Next.js · Django REST APIs · PostgreSQL-backed apps.\n')
 
 
+INTRO = ('<p align="center"><sub>Building web apps end to end — from the UI to the API. '
+         'I experiment with AI, but verify what I ship.</sub></p>')
+
 def slug(value: str) -> str:
     return re.sub(r'[^a-z0-9]+', '-', value.lower()).strip('-')
 
@@ -104,9 +107,14 @@ def source_path(root: Path, key: str, name: str, url: str) -> Path:
 
 
 def badge(name: str, color: str, source: Path, is_ai: bool) -> str:
-    # Keep the original logo bytes; only resize the surrounding unified badge.
-    width = round(44 + len(name) * 9.0)
-    height = 32  # 11% shorter than the previous 36px badge
+    """Compact cut-corner tech badge: original icon + label in one SVG.
+
+    Inspired by small outlined tech chips, not a copy of another profile's SVG.
+    All original logo bytes are embedded; a pale micro-plate is reserved only
+    for dark logos that would disappear against the background.
+    """
+    width = 36 + len(name) * 7
+    height = 22
     mime = 'image/png' if source.name.endswith('.png.b64') else 'image/svg+xml'
     if mime == 'image/png':
         encoded = ''.join(source.read_text(encoding='ascii').split())
@@ -119,18 +127,21 @@ def badge(name: str, color: str, source: Path, is_ai: bool) -> str:
             raise ValueError(f'Placeholder SVG logo: {source}')
         ET.fromstring(original)
         encoded = base64.b64encode(original).decode('ascii')
-    background = '#172743' if is_ai else '#CAD8E4'
-    text = color if is_ai else '#EAF1FF'
-    body = (f'<rect x="1" y="1" width="{width-2}" height="30" rx="5" '
-            f'fill="#0A152C" stroke="{color}" stroke-width="1.5"/>'
-            f'<path d="M7 2H{min(width-8,65)}" stroke="{color}" stroke-width="2" opacity=".82"/>'
-            f'<rect x="4.5" y="4" width="24" height="24" rx="4" fill="{background}"/>'
-            f'<image x="7" y="6.5" width="19" height="19" '
-            f'href="data:{mime};base64,{encoded}"/>'
-            f'<text x="36" y="21.2" fill="{text}" '
-            f'font-size="14" font-family="DejaVu Sans Mono,monospace">{esc(name)}</text>')
-    return svg(width, height, body, name)
 
+    plate = ('<rect x="5.5" y="2.5" width="18" height="17" rx="2" fill="#DCE6EF"/>'
+             if name in ('Next.js', 'GitHub', 'Three.js', 'Django',
+                         'Django REST Framework', 'Bash') else '')
+    text = color if is_ai else '#EAF1FF'
+    body = (f'<path d="M4 .75H{width-.75}V17.25L{width-4.25} 21.25H.75V4Z" '
+            f'fill="#0A152C" stroke="{color}" stroke-width="1.15"/>'
+            f'<path d="M7 1H{min(width-10,49)}" stroke="{color}" '
+            f'stroke-width="1.25" opacity=".82"/>'
+            f'{plate}'
+            f'<image x="8" y="4" width="14" height="14" '
+            f'href="data:{mime};base64,{encoded}"/>'
+            f'<text x="29" y="15.25" fill="{text}" font-size="11.5" '
+            f'font-family="DejaVu Sans Mono,monospace">{esc(name)}</text>')
+    return svg(width, height, body, name)
 
 def heading(n: str, name: str) -> str:
     return (f'<h2 id="rzy-section-{n}"><img src="./assets/rzy-section-{n}.svg" '
@@ -153,18 +164,20 @@ def compose(readme: str, manifest: dict) -> str:
     intro, old = sections(readme)
     # Banner already says Fullstack Developer / AI Specialist; remove duplicate tagline.
     intro = re.sub(r'\n### Fullstack Developer · AI Specialist\n', '\n', intro)
+    intro = re.sub(r'\n<p align="center"><sub>.*?</sub></p>\n', '\n', intro, flags=re.S)
+    intro = re.sub(r'\n{2,}</div>', '\n\n' + INTRO + '\n\n</div>', intro, count=1)
     parts = [intro.rstrip() + '\n\n', heading('01','TECH ARSENAL')]
     for name, key, _ in GROUPS[:3]:
         parts.append(f'<img src="./assets/rzy-category-{key}.svg" width="100%" alt="{esc(name)}" />\n\n')
         parts.append('<p align="left">\n')
         parts.append('\n'.join(f'<img src="./assets/rzy-badge-{key}-{slug(it["name"])}.svg" '
-                               f'height="32" alt="{esc(it["name"])}" title="{esc(it["name"])}" />'
+                               f'height="22" alt="{esc(it["name"])}" title="{esc(it["name"])}" />'
                                for it in manifest['logo_groups'][name]))
         parts.append('\n</p>\n\n')
     parts.append(heading('02','AI TOOLS'))
     parts.append('<p align="left">\n')
     parts.append('\n'.join(f'<img src="./assets/rzy-badge-ai-{slug(it["name"])}.svg" '
-                           f'height="32" alt="{esc(it["name"])}" title="{esc(it["name"])}" />'
+                           f'height="22" alt="{esc(it["name"])}" title="{esc(it["name"])}" />'
                            for it in manifest['logo_groups']['AI Tools']))
     parts.append('\n</p>\n\n')
     parts.append(heading('03','AI EXPERTISE'))

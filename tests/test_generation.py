@@ -56,14 +56,16 @@ class ReadmeTests(unittest.TestCase):
 
     def test_compact_badges_and_category_header(self):
         self.assertEqual(README.count('rzy-badge-'),34)
+        self.assertEqual(README.count('height="22" alt='),34)
         for name in ('HTML5','Django REST Framework','Google Antigravity','Qwen'):
             self.assertIn(f'alt="{name}"',README)
         for file in (ROOT/'assets').glob('rzy-badge-*.svg'):
             svg=ET.parse(file).getroot()
-            self.assertEqual(svg.attrib['height'],'32')
-            self.assertLessEqual(int(svg.attrib['width']),250)
-            rect=svg.find('{http://www.w3.org/2000/svg}rect')
-            self.assertEqual(rect.attrib['fill'],'#0A152C')
+            self.assertEqual(svg.attrib['height'],'22')
+            self.assertLessEqual(int(svg.attrib['width']),190)
+            outline=svg.find('{http://www.w3.org/2000/svg}path')
+            self.assertEqual(outline.attrib['fill'],'#0A152C')
+            self.assertIn('21.25H.75V4Z',outline.attrib['d'])
         for group in ('frontend','backend','tools'):
             self.assertEqual(ET.parse(ROOT/f'assets/rzy-category-{group}.svg').getroot().attrib['height'],'39')
 
@@ -73,6 +75,8 @@ class ReadmeTests(unittest.TestCase):
         self.assertNotIn('DEVELOPMENT',README)
         self.assertNotIn('**Stack:**',README)
         self.assertNotIn('### Fullstack Developer · AI Specialist', README)
+        self.assertEqual(README.count('Building web apps end to end'),1)
+        self.assertIn('verify what I ship.',README)
         for name in ('hero-forward.svg','ai-industrial.svg','footer.svg'):
             self.assertEqual(README.count(f'./assets/{name}'),1)
         self.assertIn('https://t.me/count_rzy',README)
