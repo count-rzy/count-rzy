@@ -47,8 +47,7 @@ AI_BODY = ('**AI-assisted engineering:** I use multiple models for planning, imp
            '**Applied to:** React / Next.js · Django REST APIs · PostgreSQL-backed apps.\n')
 
 
-INTRO = ('<p align="center"><sub>Building web apps end to end — from the UI to the API. '
-         'I experiment with AI, but verify what I ship.</sub></p>')
+INTRO = "<p align=\"center\"><sub>I'm driven by <strong>curiosity</strong>, especially about AI and how things work beneath the surface. I <strong>question assumptions</strong>, <strong>challenge my own ideas</strong>, and change my mind when evidence demands it.</sub></p>\n\n<p align=\"center\"><sub>I don't want to simply use technology - I want to <strong>understand it</strong>, push its boundaries, and eventually <strong>contribute to advancing AI itself</strong>. My goal is to <strong>build things that matter</strong>, not just look impressive.</sub></p>"
 
 def slug(value: str) -> str:
     return re.sub(r'[^a-z0-9]+', '-', value.lower()).strip('-')
@@ -164,7 +163,7 @@ def compose(readme: str, manifest: dict) -> str:
     intro, old = sections(readme)
     # Banner already says Fullstack Developer / AI Specialist; remove duplicate tagline.
     intro = re.sub(r'\n### Fullstack Developer · AI Specialist\n', '\n', intro)
-    intro = re.sub(r'\n<p align="center"><sub>.*?</sub></p>\n', '\n', intro, flags=re.S)
+    intro = re.sub(r'\n(?:<p align="center"><sub>.*?</sub></p>\s*)+', '\n\n', intro, flags=re.S)
     intro = re.sub(r'\n{2,}</div>', '\n\n' + INTRO + '\n\n</div>', intro, count=1)
     parts = [intro.rstrip() + '\n\n', heading('01','TECH ARSENAL')]
     for name, key, _ in GROUPS[:3]:
