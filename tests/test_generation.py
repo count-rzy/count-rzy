@@ -1,4 +1,5 @@
-"""Regression checks for GitHub mobile-safe RZY Hybrid generated assets."""
+"""RZY Hybrid GitHub README regression tests + deterministic design-lab checks."""
+import base64
 import hashlib
 import json
 import re
@@ -8,75 +9,103 @@ import unittest
 from pathlib import Path
 from xml.etree import ElementTree as ET
 
-ROOT = Path(__file__).resolve().parents[1]
-README = (ROOT / 'README.md').read_text(encoding='utf-8')
-MANIFEST = json.loads((ROOT / 'scripts/rzy-content.json').read_text(encoding='utf-8'))
+ROOT=Path(__file__).resolve().parents[1]
+README=(ROOT/'README.md').read_text(encoding='utf-8')
+MANIFEST=json.loads((ROOT/'scripts/rzy-content.json').read_text(encoding='utf-8'))
+THEME=json.loads((ROOT/'scripts/rzy-theme.json').read_text(encoding='utf-8'))
 
 
 class ReadmeTests(unittest.TestCase):
-    def test_original_logos_are_copied_exactly(self):
-        icons = MANIFEST['logo_groups']
-        self.assertEqual([len(icons[key]) for key in
-                          ['Frontend', 'Backend & Data', 'Tools', 'AI Tools']], [10, 5, 9, 10])
-        for key, prefix in [('Frontend','frontend'), ('Backend & Data','backend'),
-                            ('Tools','tools'), ('AI Tools','ai')]:
-            for it in icons[key]:
-                slug = re.sub(r'[^a-z0-9]+', '-', it['name'].lower()).strip('-')
-                badge = ROOT / f'assets/rzy-badge-{prefix}-{slug}.svg'
-                source = ROOT / f'assets/rzy-logo-source/{prefix}-{slug}'
-                path = source.with_suffix('.svg')
-                png = Path(str(source) + '.png.b64')
-                self.assertTrue(path.exists() or png.exists(), it['name'])
-                self.assertTrue(badge.exists(), it['name'])
-                contents = badge.read_text(encoding='utf-8')
-                self.assertIn('data:image/', contents)
-                self.assertIn('base64,', contents)
-                self.assertIn('aria-label=', contents)
-                self.assertNotIn('href="https://', contents)
-                ET.fromstring(contents)
+    def test_original_icons_preserved_byte_exact(self):
+        self.assertEqual([len(MANIFEST['logo_groups'][k]) for k in
+                          ['Frontend','Backend & Data','Tools','AI Tools']], [10,5,9,10])
+        for group,key in [('Frontend','frontend'),('Backend & Data','backend'),
+                          ('Tools','tools'),('AI Tools','ai')]:
+            for item in MANIFEST['logo_groups'][group]:
+                s=re.sub(r'[^a-z0-9]+','-',item['name'].lower()).strip('-')
+                badge=ROOT/f'assets/rzy-badge-{key}-{s}.svg'
+                png=ROOT/f'assets/rzy-logo-source/{key}-{s}.png.b64'
+                original=ROOT/f'assets/rzy-logo-source/{key}-{s}.svg'
+                self.assertTrue(badge.exists(),item['name'])
+                self.assertTrue(png.exists() or original.exists(),item['name'])
+                image=ET.parse(badge).getroot().find('{http://www.w3.org/2000/svg}image')
+                data=image.attrib['href']
+                self.assertTrue(data.startswith('data:image/'))
+                payload=base64.b64decode(data.split('base64,')[1])
+                expected=base64.b64decode(png.read_text(encoding='ascii')) if png.exists() else original.read_bytes()
+                self.assertEqual(hashlib.sha256(payload).digest(), hashlib.sha256(expected).digest())
 
-    def test_logo_and_label_are_one_atomic_badge(self):
-        self.assertEqual(README.count('rzy-badge-'), 34)
-        self.assertNotIn('rzy-ai-label-', README)
-        for label in ('HTML5','Django REST Framework','Google Antigravity', 'Qwen'):
-            self.assertIn(f'alt="{label}"', README)
-        self.assertNotIn('&nbsp;&nbsp;', README)
-        self.assertNotIn('<span>', README)
+    def test_compact_badges_and_category_header(self):
+        self.assertEqual(README.count('rzy-badge-'),34)
+        for name in ('HTML5','Django REST Framework','Google Antigravity','Qwen'):
+            self.assertIn(f'alt="{name}"',README)
+        for file in (ROOT/'assets').glob('rzy-badge-*.svg'):
+            svg=ET.parse(file).getroot()
+            self.assertEqual(svg.attrib['height'],'32')
+            self.assertLessEqual(int(svg.attrib['width']),250)
+            rect=svg.find('{http://www.w3.org/2000/svg}rect')
+            self.assertEqual(rect.attrib['fill'],'#0A152C')
+        for group in ('frontend','backend','tools'):
+            self.assertEqual(ET.parse(ROOT/f'assets/rzy-category-{group}.svg').getroot().attrib['height'],'39')
 
-    def test_keep_current_sections_and_animations(self):
-        for n in range(1, 6):
-            self.assertEqual(README.count(f'<h2 id="rzy-section-{n:02d}">'), 1)
-        for resource in ('hero-forward.svg', 'ai-industrial.svg', 'footer.svg'):
-            self.assertEqual(README.count(f'./assets/{resource}'), 1)
-        for link in ('https://github.com/count-rzy?tab=repositories', 'https://t.me/count_rzy'):
-            self.assertIn(link, README)
-        for focus in ('UI components, state, responsive layouts',
-                      'Authentication, data models, REST endpoints',
-                      'Planning, testing, AI-assisted iteration'):
-            self.assertIn(focus, README)
+    def test_sections_and_banner_preservation(self):
+        self.assertEqual(re.findall(r'<h2 id="rzy-section-(\d\d)">',README),
+                         ['01','02','03','05'])
+        self.assertNotIn('DEVELOPMENT',README)
+        self.assertNotIn('**Stack:**',README)
+        self.assertNotIn('### Fullstack Developer · AI Specialist', README)
+        for name in ('hero-forward.svg','ai-industrial.svg','footer.svg'):
+            self.assertEqual(README.count(f'./assets/{name}'),1)
+        self.assertIn('https://t.me/count_rzy',README)
+        self.assertIn('https://github.com/count-rzy?tab=repositories',README)
+        self.assertIn('I remain responsible for the final implementation.',README)
 
-    def test_mobile_compact_svg_sizes(self):
-        for path in (ROOT / 'assets').glob('rzy-badge-*.svg'):
-            root = ET.fromstring(path.read_text(encoding='utf-8'))
-            self.assertEqual(root.attrib['height'], '36')
-            self.assertLessEqual(int(root.attrib['width']), 270)
-        for n in range(1, 6):
-            root = ET.parse(ROOT / f'assets/rzy-section-{n:02d}.svg').getroot()
-            self.assertEqual(root.attrib['height'], '62')
+    def test_palette_and_bridge(self):
+        self.assertEqual(THEME['red'],'#FF4D73')
+        self.assertEqual(THEME['blue'],'#3D8BFF')
+        self.assertEqual(THEME['gold'],'#D8B04C')
+        for number in ('01','02','03','05'):
+            self.assertEqual(ET.parse(ROOT/f'assets/rzy-section-{number}.svg').getroot().attrib['height'],'54')
+        h03=(ROOT/'assets/rzy-section-03.svg').read_text(encoding='utf-8')
+        self.assertIn(THEME['blue'],h03)
+        self.assertIn(THEME['gold'],h03)
+        h05=(ROOT/'assets/rzy-section-05.svg').read_text(encoding='utf-8')
+        self.assertIn(THEME['blue'],h05)
+        self.assertIn(THEME['red'],h05)
 
-    def test_assets_do_not_have_scripts(self):
-        for path in (ROOT / 'assets').glob('rzy-*.svg'):
-            content = path.read_text(encoding='utf-8')
-            ET.fromstring(content)
-            self.assertNotIn('<script', content)
-            self.assertNotIn('<animate', content)
-            self.assertNotIn('href="https:', content)
+    def test_no_stale_development_assets(self):
+        self.assertFalse(list((ROOT/'assets').glob('rzy-dev-*.svg')))
+        self.assertFalse(list((ROOT/'assets').glob('rzy-ai-label-*.svg')))
+        self.assertFalse((ROOT/'assets/rzy-section-04.svg').exists())
 
-    def test_idempotence(self):
-        result = subprocess.run([sys.executable, str(ROOT / 'scripts/generate_rzy_readme.py'),
-                                 '--root', str(ROOT), '--check'], capture_output=True, text=True)
-        self.assertEqual(result.returncode, 0, result.stdout + '\n' + result.stderr)
+    def test_no_external_svg_dependencies_or_scripts(self):
+        for file in (ROOT/'assets').glob('rzy-*.svg'):
+            contents=file.read_text(encoding='utf-8')
+            ET.fromstring(contents)
+            for forbidden in ('<script','<animate','href="https:', '<foreignObject'):
+                self.assertNotIn(forbidden,contents)
+
+    def test_creative_lab_distinct_geometry_and_consistent_content(self):
+        files=[ROOT/f'docs/design-lab/{x}.svg' for x in
+               ('control-panel','conveyor','blueprint')]
+        self.assertTrue(all(f.exists() for f in files))
+        hashes={hashlib.sha256(f.read_bytes()).hexdigest() for f in files}
+        self.assertEqual(len(hashes),3)
+        for file in files:
+            raw=file.read_text(encoding='utf-8')
+            ET.fromstring(raw)
+            for text in ('React','Django REST Framework','Google Antigravity'):
+                self.assertIn(text,raw)
+        self.assertIn('stroke-dasharray',files[2].read_text(encoding='utf-8'))
+        self.assertIn('MECHANICAL CONVEYOR',files[1].read_text(encoding='utf-8'))
+        self.assertIn('CONTROL PANEL',files[0].read_text(encoding='utf-8'))
+
+    def test_deterministic_regeneration(self):
+        result=subprocess.run([sys.executable,str(ROOT/'scripts/generate_rzy_readme.py'),
+                               '--root',str(ROOT),'--check','--lab'],
+                              capture_output=True,text=True)
+        self.assertEqual(result.returncode,0,result.stdout+'\n'+result.stderr)
 
 
-if __name__ == '__main__':
+if __name__=='__main__':
     unittest.main()
