@@ -1,0 +1,165 @@
+{
+  "logo_groups": {
+    "Frontend": [
+      {
+        "name": "HTML5",
+        "tag": "<img align=\"center\" alt=\"HTML5\" title=\"HTML5\" width=\"38\" height=\"38\" src=\"https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/html5/html5-original.svg\" />"
+      },
+      {
+        "name": "CSS3",
+        "tag": "<img align=\"center\" alt=\"CSS3\" title=\"CSS3\" width=\"38\" height=\"38\" src=\"https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/css3/css3-original.svg\" />"
+      },
+      {
+        "name": "JavaScript",
+        "tag": "<img align=\"center\" alt=\"JavaScript\" title=\"JavaScript\" width=\"38\" height=\"38\" src=\"https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/javascript/javascript-original.svg\" />"
+      },
+      {
+        "name": "TypeScript",
+        "tag": "<img align=\"center\" alt=\"TypeScript\" title=\"TypeScript\" width=\"38\" height=\"38\" src=\"https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/typescript/typescript-original.svg\" />"
+      },
+      {
+        "name": "React",
+        "tag": "<img align=\"center\" alt=\"React\" title=\"React\" width=\"38\" height=\"38\" src=\"https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/react/react-original.svg\" />"
+      },
+      {
+        "name": "Next.js",
+        "tag": "<img align=\"center\" alt=\"Next.js\" title=\"Next.js\" width=\"38\" height=\"38\" src=\"https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nextjs/nextjs-original.svg\" />"
+      },
+      {
+        "name": "Sass",
+        "tag": "<img align=\"center\" alt=\"Sass\" title=\"Sass\" width=\"38\" height=\"38\" src=\"https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/sass/sass-original.svg\" />"
+      },
+      {
+        "name": "Vite",
+        "tag": "<img align=\"center\" alt=\"Vite\" title=\"Vite\" width=\"38\" height=\"38\" src=\"https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/vite/vite-original.svg\" />"
+      },
+      {
+        "name": "Three.js",
+        "tag": "<img align=\"center\" alt=\"Three.js\" title=\"Three.js\" width=\"38\" height=\"38\" src=\"https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/threejs/threejs-original.svg\" />"
+      },
+      {
+        "name": "Tailwind CSS",
+        "tag": "<img align=\"center\" alt=\"Tailwind CSS\" title=\"Tailwind CSS\" width=\"38\" height=\"38\" src=\"https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/tailwindcss/tailwindcss-original.svg\" />"
+      }
+    ],
+    "Backend & Data": [
+      {
+        "name": "Python",
+        "tag": "<img align=\"center\" alt=\"Python\" title=\"Python\" width=\"38\" height=\"38\" src=\"https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-original.svg\" />"
+      },
+      {
+        "name": "Django",
+        "tag": "<img align=\"center\" alt=\"Django\" title=\"Django\" width=\"38\" height=\"38\" src=\"https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/django/django-plain.svg\" />"
+      },
+      {
+        "name": "Django REST Framework",
+        "tag": "<img align=\"center\" alt=\"Django REST Framework\" title=\"Django REST Framework\" width=\"38\" height=\"38\" src=\"https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/djangorest/djangorest-original.svg\" />"
+      },
+      {
+        "name": "PostgreSQL",
+        "tag": "<img align=\"center\" alt=\"PostgreSQL\" title=\"PostgreSQL\" width=\"38\" height=\"38\" src=\"https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/postgresql/postgresql-original.svg\" />"
+      },
+      {
+        "name": "Node.js",
+        "tag": "<img align=\"center\" alt=\"Node.js\" title=\"Node.js\" width=\"38\" height=\"38\" src=\"https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nodejs/nodejs-original.svg\" />"
+      }
+    ],
+    "Tools": [
+      {
+        "name": "Git",
+        "tag": "<img align=\"center\" alt=\"Git\" title=\"Git\" width=\"38\" height=\"38\" src=\"https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/git/git-original.svg\" />"
+      },
+      {
+        "name": "GitHub",
+        "tag": "<img align=\"center\" alt=\"GitHub\" title=\"GitHub\" width=\"38\" height=\"38\" src=\"https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/github/github-original.svg\" />"
+      },
+      {
+        "name": "VS Code",
+        "tag": "<img align=\"center\" alt=\"VS Code\" title=\"VS Code\" width=\"38\" height=\"38\" src=\"https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/vscode/vscode-original.svg\" />"
+      },
+      {
+        "name": "Postman",
+        "tag": "<img align=\"center\" alt=\"Postman\" title=\"Postman\" width=\"38\" height=\"38\" src=\"https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/postman/postman-original.svg\" />"
+      },
+      {
+        "name": "Playwright",
+        "tag": "<img align=\"center\" alt=\"Playwright\" title=\"Playwright\" width=\"38\" height=\"38\" src=\"https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/playwright/playwright-original.svg\" />"
+      },
+      {
+        "name": "Docker",
+        "tag": "<img align=\"center\" alt=\"Docker\" title=\"Docker\" width=\"38\" height=\"38\" src=\"https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/docker/docker-original.svg\" />"
+      },
+      {
+        "name": "Figma",
+        "tag": "<img align=\"center\" alt=\"Figma\" title=\"Figma\" width=\"38\" height=\"38\" src=\"https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/figma/figma-original.svg\" />"
+      },
+      {
+        "name": "Bash",
+        "tag": "<img align=\"center\" alt=\"Bash\" title=\"Bash\" width=\"38\" height=\"38\" src=\"https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/bash/bash-original.svg\" />"
+      },
+      {
+        "name": "Neovim",
+        "tag": "<img align=\"center\" alt=\"Neovim\" title=\"Neovim\" width=\"38\" height=\"38\" src=\"https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/neovim/neovim-original.svg\" />"
+      }
+    ],
+    "AI Tools": [
+      {
+        "name": "Cursor IDE",
+        "tag": "<img align=\"center\" alt=\"Cursor IDE\" title=\"Cursor IDE\" width=\"42\" height=\"42\" src=\"https://raw.githubusercontent.com/lobehub/lobe-icons/refs/heads/master/packages/static-png/dark/cursor.png\" />"
+      },
+      {
+        "name": "ChatGPT",
+        "tag": "<img align=\"center\" alt=\"ChatGPT\" title=\"ChatGPT\" width=\"42\" height=\"42\" src=\"https://raw.githubusercontent.com/lobehub/lobe-icons/refs/heads/master/packages/static-png/dark/openai.png\" />"
+      },
+      {
+        "name": "Codex",
+        "tag": "<img align=\"center\" alt=\"Codex\" title=\"Codex\" width=\"42\" height=\"42\" src=\"https://raw.githubusercontent.com/lobehub/lobe-icons/refs/heads/master/packages/static-png/dark/codex-color.png\" />"
+      },
+      {
+        "name": "Claude",
+        "tag": "<img align=\"center\" alt=\"Claude\" title=\"Claude\" width=\"42\" height=\"42\" src=\"https://raw.githubusercontent.com/lobehub/lobe-icons/refs/heads/master/packages/static-png/dark/claude-color.png\" />"
+      },
+      {
+        "name": "Claude Code",
+        "tag": "<img align=\"center\" alt=\"Claude Code\" title=\"Claude Code\" width=\"42\" height=\"42\" src=\"https://raw.githubusercontent.com/lobehub/lobe-icons/refs/heads/master/packages/static-png/dark/claudecode-color.png\" />"
+      },
+      {
+        "name": "Grok",
+        "tag": "<img align=\"center\" alt=\"Grok\" title=\"Grok\" width=\"42\" height=\"42\" src=\"https://raw.githubusercontent.com/lobehub/lobe-icons/refs/heads/master/packages/static-png/dark/grok.png\" />"
+      },
+      {
+        "name": "Gemini",
+        "tag": "<img align=\"center\" alt=\"Gemini\" title=\"Gemini\" width=\"42\" height=\"42\" src=\"https://raw.githubusercontent.com/lobehub/lobe-icons/refs/heads/master/packages/static-png/dark/gemini-color.png\" />"
+      },
+      {
+        "name": "Google Antigravity",
+        "tag": "<img align=\"center\" alt=\"Google Antigravity\" title=\"Google Antigravity\" width=\"42\" height=\"42\" src=\"https://raw.githubusercontent.com/lobehub/lobe-icons/refs/heads/master/packages/static-png/dark/antigravity-color.png\" />"
+      },
+      {
+        "name": "Kimi",
+        "tag": "<img align=\"center\" alt=\"Kimi\" title=\"Kimi\" width=\"42\" height=\"42\" src=\"https://raw.githubusercontent.com/lobehub/lobe-icons/refs/heads/master/packages/static-png/dark/kimi-color.png\" />"
+      },
+      {
+        "name": "Qwen",
+        "tag": "<img align=\"center\" alt=\"Qwen\" title=\"Qwen\" width=\"42\" height=\"42\" src=\"https://raw.githubusercontent.com/lobehub/lobe-icons/refs/heads/master/packages/static-png/dark/qwen-color.png\" />"
+      }
+    ]
+  },
+  "development": [
+    {
+      "name": "Frontend",
+      "stack": "React, Next.js, JavaScript",
+      "focus": "UI components, state, responsive layouts"
+    },
+    {
+      "name": "Backend",
+      "stack": "Python, Django, DRF",
+      "focus": "Authentication, data models, REST endpoints"
+    },
+    {
+      "name": "Engineering workflow",
+      "stack": "Git, APIs, debugging",
+      "focus": "Planning, testing, AI-assisted iteration"
+    }
+  ]
+}
