@@ -3,7 +3,7 @@
 <img src="./assets/hero-forward.svg" width="100%" alt="RZY — Fullstack Developer / AI Engineering. Animated industrial gearbox." />
 
 <p align="center">
-  <a href="https://count-rzy.github.io/KINETIC-ARCHIVE/"><strong>✦ ENTER MY INTERACTIVE PORTFOLIO ✦</strong></a>
+  <a href="https://rzy-portfolio.pages.dev/"><strong>✦ ENTER MY INTERACTIVE PORTFOLIO ✦</strong></a>
 </p>
 
 <p align="center"><sub>I'm driven by <strong>curiosity</strong>, especially about AI and how things work beneath the surface. I <strong>question assumptions</strong>, <strong>challenge my own ideas</strong>, and change my mind when evidence demands it.</sub></p>
@@ -84,7 +84,7 @@
 
 <h2 id="rzy-section-04"><img src="./assets/rzy-section-04.svg" width="100%" alt="04 // CONNECT" /></h2>
 
-**[Portfolio](https://count-rzy.github.io/KINETIC-ARCHIVE/)** · **[GitHub](https://github.com/count-rzy)** · **[Repositories](https://github.com/count-rzy?tab=repositories)** · **[Telegram](https://t.me/count_rzy)**
+**[Portfolio](https://rzy-portfolio.pages.dev/)** · **[GitHub](https://github.com/count-rzy)** · **[Repositories](https://github.com/count-rzy?tab=repositories)** · **[Telegram](https://t.me/count_rzy)**
 
 <div align="center">
 
