@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="./assets/hero-forward.svg" width="100%" alt="RZY — Fullstack Developer / AI Specialist. Animated industrial gearbox." />
+<img src="./assets/hero-forward.svg" width="100%" alt="RZY — Fullstack Developer / AI Engineer. Animated industrial gearbox." />
 
 <p align="center"><sub>I'm driven by <strong>curiosity</strong>, especially about AI and how things work beneath the surface. I <strong>question assumptions</strong>, <strong>challenge my own ideas</strong>, and change my mind when evidence demands it.</sub></p>
 

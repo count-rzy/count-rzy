@@ -69,6 +69,15 @@ class ReadmeTests(unittest.TestCase):
         for group in ('frontend','backend','tools'):
             self.assertEqual(ET.parse(ROOT/f'assets/rzy-category-{group}.svg').getroot().attrib['height'],'39')
 
+    def test_hero_role_label_matches_readme(self):
+        hero=(ROOT/'assets/hero-forward.svg').read_text(encoding='utf-8')
+        ET.fromstring(hero)
+        self.assertIn('>AI ENGINEER</text>',hero)
+        self.assertNotIn('AI SPECIALIST',hero)
+        self.assertIn('AI engineer',hero)
+        self.assertIn('Fullstack Developer / AI Engineer',README)
+        self.assertEqual(README.count('hero-forward.svg'),1)
+
     def test_sections_and_banner_preservation(self):
         self.assertEqual(re.findall(r'<h2 id="rzy-section-(\d\d)">',README),
                          ['01','02','03','04'])
