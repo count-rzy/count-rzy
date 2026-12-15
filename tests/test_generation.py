@@ -1,66 +1,82 @@
+"""Regression checks for GitHub mobile-safe RZY Hybrid generated assets."""
 import hashlib
 import json
 import re
 import subprocess
 import sys
-import tempfile
 import unittest
 from pathlib import Path
 from xml.etree import ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[1]
 README = (ROOT / 'README.md').read_text(encoding='utf-8')
-SOURCE = ROOT.parent / 'work' / 'README.md'
-SRC_PATTERN = re.compile(r'<img\b[^>]*\bsrc="(https?://[^"]+)"')
+MANIFEST = json.loads((ROOT / 'scripts/rzy-content.json').read_text(encoding='utf-8'))
 
-class GeneratedReadmeTests(unittest.TestCase):
-    def test_original_repo_readme_hash(self):
-        if SOURCE.exists():
-            blob = SOURCE.read_bytes()
-            git_sha = hashlib.sha1(f'blob {len(blob)}\0'.encode() + blob).hexdigest()
-            self.assertEqual(git_sha, '337d335c9ecbca04abae45f1df8239f170bf48de')
 
-    def test_icon_sources_preserved(self):
-        manifest = json.loads((ROOT / 'scripts/rzy-content.json').read_text())
-        refs = [re.search(r'\bsrc="(https?://[^"]+)"', item['tag']).group(1)
-                for icons in manifest['logo_groups'].values() for item in icons]
-        self.assertEqual(len(refs), 34)
-        self.assertEqual(sorted(refs), sorted(SRC_PATTERN.findall(README)))
-        self.assertEqual(list(map(len, manifest['logo_groups'].values())), [10,5,9,10])
+class ReadmeTests(unittest.TestCase):
+    def test_original_logos_are_copied_exactly(self):
+        icons = MANIFEST['logo_groups']
+        self.assertEqual([len(icons[key]) for key in
+                          ['Frontend', 'Backend & Data', 'Tools', 'AI Tools']], [10, 5, 9, 10])
+        for key, prefix in [('Frontend','frontend'), ('Backend & Data','backend'),
+                            ('Tools','tools'), ('AI Tools','ai')]:
+            for it in icons[key]:
+                slug = re.sub(r'[^a-z0-9]+', '-', it['name'].lower()).strip('-')
+                badge = ROOT / f'assets/rzy-badge-{prefix}-{slug}.svg'
+                source = ROOT / f'assets/rzy-logo-source/{prefix}-{slug}'
+                path = source.with_suffix('.svg')
+                png = Path(str(source) + '.png.b64')
+                self.assertTrue(path.exists() or png.exists(), it['name'])
+                self.assertTrue(badge.exists(), it['name'])
+                contents = badge.read_text(encoding='utf-8')
+                self.assertIn('data:image/', contents)
+                self.assertIn('base64,', contents)
+                self.assertIn('aria-label=', contents)
+                self.assertNotIn('href="https://', contents)
+                ET.fromstring(contents)
 
-    def test_preserve_moving_assets_and_links(self):
-        for needle in ('./assets/hero-forward.svg', './assets/ai-industrial.svg',
-                       './assets/footer.svg', 'https://github.com/count-rzy?tab=repositories',
-                       'https://t.me/count_rzy'):
-            self.assertIn(needle, README)
-        self.assertEqual(README.count('./assets/hero-forward.svg'), 1)
-        self.assertEqual(README.count('./assets/ai-industrial.svg'), 1)
-        self.assertEqual(README.count('./assets/footer.svg'), 1)
+    def test_logo_and_label_are_one_atomic_badge(self):
+        self.assertEqual(README.count('rzy-badge-'), 34)
+        self.assertNotIn('rzy-ai-label-', README)
+        for label in ('HTML5','Django REST Framework','Google Antigravity', 'Qwen'):
+            self.assertIn(f'alt="{label}"', README)
+        self.assertNotIn('&nbsp;&nbsp;', README)
+        self.assertNotIn('<span>', README)
 
-    def test_every_section_has_single_heading(self):
+    def test_keep_current_sections_and_animations(self):
         for n in range(1, 6):
             self.assertEqual(README.count(f'<h2 id="rzy-section-{n:02d}">'), 1)
-        self.assertNotIn('| Frontend | Backend | Engineering workflow |', README)
-        for text in ('UI components, state, responsive layouts',
-                     'Authentication, data models, REST endpoints',
-                     'Planning, testing, AI-assisted iteration'):
-            self.assertIn(text, README)
+        for resource in ('hero-forward.svg', 'ai-industrial.svg', 'footer.svg'):
+            self.assertEqual(README.count(f'./assets/{resource}'), 1)
+        for link in ('https://github.com/count-rzy?tab=repositories', 'https://t.me/count_rzy'):
+            self.assertIn(link, README)
+        for focus in ('UI components, state, responsive layouts',
+                      'Authentication, data models, REST endpoints',
+                      'Planning, testing, AI-assisted iteration'):
+            self.assertIn(focus, README)
 
-    def test_generated_svg_is_self_contained(self):
-        paths = sorted((ROOT / 'assets').glob('rzy-*.svg'))
-        self.assertEqual(len(paths), 21)
-        for path in paths:
-            txt = path.read_text()
-            ET.fromstring(txt)
-            self.assertNotIn('<script', txt)
-            self.assertNotIn('http://', txt.replace('http://www.w3.org/2000/svg',''))
-            self.assertNotIn('<image ', txt)
-            self.assertNotIn('<animate', txt)  # original animation files are untouched
+    def test_mobile_compact_svg_sizes(self):
+        for path in (ROOT / 'assets').glob('rzy-badge-*.svg'):
+            root = ET.fromstring(path.read_text(encoding='utf-8'))
+            self.assertEqual(root.attrib['height'], '36')
+            self.assertLessEqual(int(root.attrib['width']), 270)
+        for n in range(1, 6):
+            root = ET.parse(ROOT / f'assets/rzy-section-{n:02d}.svg').getroot()
+            self.assertEqual(root.attrib['height'], '62')
 
-    def test_generator_idempotent(self):
-        r = subprocess.run([sys.executable, str(ROOT / 'scripts/generate_rzy_readme.py'),
-                            '--root', str(ROOT), '--check'], capture_output=True, text=True)
-        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+    def test_assets_do_not_have_scripts(self):
+        for path in (ROOT / 'assets').glob('rzy-*.svg'):
+            content = path.read_text(encoding='utf-8')
+            ET.fromstring(content)
+            self.assertNotIn('<script', content)
+            self.assertNotIn('<animate', content)
+            self.assertNotIn('href="https:', content)
+
+    def test_idempotence(self):
+        result = subprocess.run([sys.executable, str(ROOT / 'scripts/generate_rzy_readme.py'),
+                                 '--root', str(ROOT), '--check'], capture_output=True, text=True)
+        self.assertEqual(result.returncode, 0, result.stdout + '\n' + result.stderr)
+
 
 if __name__ == '__main__':
     unittest.main()
