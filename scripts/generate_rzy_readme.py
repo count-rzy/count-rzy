@@ -31,12 +31,12 @@ GROUPS = [('Frontend', 'frontend', 'red'),
 TITLES = [('01', 'TECH ARSENAL', 'red'),
           ('02', 'AI TOOLS', 'gold'),
           ('03', 'AI EXPERTISE', 'blue'),
-          ('05', 'CONNECT', 'blue')]
+          ('04', 'CONNECT', 'blue')]
 HEADING = re.compile(r'<h2 id="rzy-section-(\d\d)">.*?</h2>', re.S)
 STALE = [f'assets/rzy-ai-label-{label}.svg' for label in
          ('cursor-ide','chatgpt','codex','claude','claude-code','grok',
           'gemini','google-antigravity','kimi','qwen')]
-STALE += ['assets/rzy-section-04.svg',
+STALE += ['assets/rzy-section-05.svg',
           'assets/rzy-dev-frontend.svg', 'assets/rzy-dev-backend.svg',
           'assets/rzy-dev-engineering-workflow.svg']
 AI_BODY = ('**AI-assisted engineering:** I use multiple models for planning, implementation, '
@@ -71,11 +71,11 @@ def gear(cx: int, cy: int, radius: int = 10) -> str:
 
 
 def header(n: str, name: str, key: str) -> str:
-    # 01 bridges red and blue; 03 bridges gold into blue; 05 ends blue/crimson.
+    # 01 bridges red and blue; 03 bridges gold into blue; 04 ends blue/crimson.
     left = COLORS[key]
     secondary = (COLORS['blue'] if n == '01' else
                  COLORS['gold'] if n == '03' else
-                 COLORS['red'] if n == '05' else COLORS['gold'])
+                 COLORS['red'] if n == '04' else COLORS['gold'])
     body = (f'<rect x="1" y="1" width="718" height="52" rx="6" fill="#0B1833" '
             f'stroke="{left}" stroke-opacity=".65" stroke-width="1.25"/>'
             f'<path d="M1 9V45" stroke="{left}" stroke-width="4"/>'
@@ -110,10 +110,13 @@ def badge(name: str, color: str, source: Path, is_ai: bool) -> str:
     mime = 'image/png' if source.name.endswith('.png.b64') else 'image/svg+xml'
     if mime == 'image/png':
         encoded = ''.join(source.read_text(encoding='ascii').split())
-        if not base64.b64decode(encoded).startswith(b'\x89PNG\r\n\x1a\n'):
-            raise ValueError(f'Invalid PNG source: {source}')
+        decoded = base64.b64decode(encoded, validate=True)
+        if not decoded.startswith(b'\x89PNG\r\n\x1a\n') or len(decoded) < 1000:
+            raise ValueError(f'Invalid or placeholder PNG logo: {source}')
     else:
         original = source.read_bytes()
+        if b'<circle cx="10" cy="10" r="9" fill="red"' in original or len(original) < 125:
+            raise ValueError(f'Placeholder SVG logo: {source}')
         ET.fromstring(original)
         encoded = base64.b64encode(original).decode('ascii')
     background = '#172743' if is_ai else '#CAD8E4'
@@ -137,7 +140,7 @@ def heading(n: str, name: str) -> str:
 def sections(readme: str) -> tuple[str, dict[str,str]]:
     hits = list(HEADING.finditer(readme))
     ids = [x.group(1) for x in hits]
-    if ids not in (['01','02','03','04','05'], ['01','02','03','05']):
+    if ids not in (['01','02','03','04','05'], ['01','02','03','05'], ['01','02','03','04']):
         raise ValueError(f'Unexpected section IDs: {ids}')
     prefix = readme[:hits[0].start()]
     body = {}
@@ -170,9 +173,12 @@ def compose(readme: str, manifest: dict) -> str:
     if not match:
         raise ValueError('Cannot find original ai-industrial.svg banner')
     parts.append(match.group(0) + '\n\n' + AI_BODY + '\n')
-    # 04 // DEVELOPMENT intentionally removed. 05 label preserved for the future slot.
-    parts.append(heading('05','CONNECT'))
-    parts.append(old['05'].strip() + '\n')
+    # Legacy Development removed; Connect follows AI Expertise as section 04.
+    parts.append(heading('04','CONNECT'))
+    connect = old.get('05', old.get('04'))
+    if connect is None:
+        raise ValueError('Missing Connect section')
+    parts.append(connect.strip() + '\n')
     return ''.join(parts)
 
 

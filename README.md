@@ -75,7 +75,7 @@
 
 **Applied to:** React / Next.js · Django REST APIs · PostgreSQL-backed apps.
 
-<h2 id="rzy-section-05"><img src="./assets/rzy-section-05.svg" width="100%" alt="05 // CONNECT" /></h2>
+<h2 id="rzy-section-04"><img src="./assets/rzy-section-04.svg" width="100%" alt="04 // CONNECT" /></h2>
 
 **[GitHub](https://github.com/count-rzy)** · **[Repositories](https://github.com/count-rzy?tab=repositories)** · **[Telegram](https://t.me/count_rzy)**
 
