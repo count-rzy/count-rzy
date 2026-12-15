@@ -6,9 +6,9 @@
   <a href="https://rzy-portfolio.pages.dev/"><strong>✦ ENTER MY INTERACTIVE PORTFOLIO ✦</strong></a>
 </p>
 
-<p align="center"><sub>I'm driven by <strong>curiosity</strong>, especially about AI and how things work beneath the surface. I <strong>question assumptions</strong>, <strong>challenge my own ideas</strong>, and change my mind when evidence demands it.</sub></p>
+<p align="center">I'm driven by <strong>curiosity</strong>, especially about AI and how things work beneath the surface. I <strong>question assumptions</strong>, <strong>challenge my own ideas</strong>, and change my mind when evidence demands it.</p>
 
-<p align="center"><sub>I don't want to simply use technology - I want to <strong>understand it</strong>, push its boundaries, and eventually <strong>contribute to advancing AI itself</strong>. My goal is to <strong>build things that matter</strong>, not just look impressive.</sub></p>
+<p align="center">I don't want to simply use technology - I want to <strong>understand it</strong>, push its boundaries, and eventually <strong>contribute to advancing AI itself</strong>. My goal is to <strong>build things that matter</strong>, not just look impressive.</p>
 
 </div>
 
