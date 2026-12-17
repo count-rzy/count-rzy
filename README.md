@@ -88,6 +88,14 @@
 
 <div align="center">
 
+<p><strong>🎧 RECENTLY PLAYED</strong></p>
+
+<img src="https://spotify-recently-played.jeffreyca.workers.dev/svg?user=31gqymdrdkcn7xdqmjzz4zkl6nvy&amp;profile=footer-right" width="540" alt="Spotify recently played — live listening activity" />
+
+</div>
+
+<div align="center">
+
 <img src="./assets/footer.svg" width="100%" alt="Animated blue and crimson gear train with crank and piston" />
 
 </div>
