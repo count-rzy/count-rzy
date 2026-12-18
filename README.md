@@ -84,7 +84,7 @@
 
 <h2 id="rzy-section-04"><img src="./assets/rzy-section-04.svg" width="100%" alt="04 // CONNECT" /></h2>
 
-**[Portfolio](https://rzy-portfolio.pages.dev/)** · **[GitHub](https://github.com/count-rzy)** · **[Repositories](https://github.com/count-rzy?tab=repositories)** · **[Telegram](https://t.me/count_rzy)**
+**[Portfolio](https://rzy-portfolio.pages.dev/)** · **[GitHub](https://github.com/count-rzy)** · **[LinkedIn](https://www.linkedin.com/in/suren-ayvazyan-rzy/)** · **[Repositories](https://github.com/count-rzy?tab=repositories)** · **[Telegram](https://t.me/count_rzy)**
 
 <div align="center">
 
