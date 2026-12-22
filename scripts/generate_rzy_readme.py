@@ -92,12 +92,12 @@ def header(n: str, name: str, key: str) -> str:
 
 
 def category(name: str, color: str) -> str:
-    body = (f'<path d="M1 1H719V38H1Z" stroke="{color}" stroke-width="1.1" '
+    body = (f'<path d="M1 1H719V31H1Z" stroke="{color}" stroke-width="1.1" '
             f'stroke-opacity=".60" fill="#0A1730"/>'
-            f'<path d="M1 2H96" stroke="{color}" stroke-width="2.6"/>'
-            f'<text x="18" y="27" font-family="DejaVu Sans Mono,monospace" '
-            f'font-size="23" fill="{color}">{esc(name)}</text>')
-    return svg(720, 39, body, name)
+            f'<path d="M1 2H96" stroke="{color}" stroke-width="2"/>'
+            f'<text x="18" y="23" font-family="DejaVu Sans Mono,monospace" '
+            f'font-size="20" fill="{color}">{esc(name)}</text>')
+    return svg(720, 32, body, name)
 
 
 def source_path(root: Path, key: str, name: str, url: str) -> Path:
@@ -112,8 +112,8 @@ def badge(name: str, color: str, source: Path, is_ai: bool) -> str:
     All original logo bytes are embedded; a pale micro-plate is reserved only
     for dark logos that would disappear against the background.
     """
-    width = 36 + len(name) * 7
-    height = 22
+    width = math.ceil(55 + len(name) * 10.8)
+    height = 32
     mime = 'image/png' if source.name.endswith('.png.b64') else 'image/svg+xml'
     if mime == 'image/png':
         encoded = ''.join(source.read_text(encoding='ascii').split())
@@ -127,18 +127,16 @@ def badge(name: str, color: str, source: Path, is_ai: bool) -> str:
         ET.fromstring(original)
         encoded = base64.b64encode(original).decode('ascii')
 
-    plate = ('<rect x="5.5" y="2.5" width="18" height="17" rx="2" fill="#DCE6EF"/>'
+    plate = ('<rect x="8" y="5" width="24" height="22" rx="2" fill="#DCE6EF"/>'
              if name in ('Next.js', 'GitHub', 'Three.js', 'Django',
                          'Django REST Framework', 'Bash') else '')
     text = color if is_ai else '#EAF1FF'
-    body = (f'<path d="M4 .75H{width-.75}V17.25L{width-4.25} 21.25H.75V4Z" '
-            f'fill="#0A152C" stroke="{color}" stroke-width="1.15"/>'
-            f'<path d="M7 1H{min(width-10,49)}" stroke="{color}" '
-            f'stroke-width="1.25" opacity=".82"/>'
+    body = (f'<path d="M6 1H{width-1}V25L{width-7} 31H1V6Z" '
+            f'fill="#0A152C" stroke="{color}" stroke-width="1" stroke-opacity=".78"/>'
             f'{plate}'
-            f'<image x="8" y="4" width="14" height="14" '
+            f'<image x="10" y="6" width="20" height="20" '
             f'href="data:{mime};base64,{encoded}"/>'
-            f'<text x="29" y="15.25" fill="{text}" font-size="11.5" '
+            f'<text x="40" y="22.8" fill="{text}" font-size="16.8" '
             f'font-family="DejaVu Sans Mono,monospace">{esc(name)}</text>')
     return svg(width, height, body, name)
 
@@ -161,22 +159,19 @@ def sections(readme: str) -> tuple[str, dict[str,str]]:
 
 def compose(readme: str, manifest: dict) -> str:
     intro, old = sections(readme)
-    # Banner already says Fullstack Developer / AI Specialist; remove duplicate tagline.
-    intro = re.sub(r'\n### Fullstack Developer · AI Specialist\n', '\n', intro)
-    intro = re.sub(r'\n(?:<p align="center"><sub>.*?</sub></p>\s*)+', '\n\n', intro, flags=re.S)
-    intro = re.sub(r'\n{2,}</div>', '\n\n' + INTRO + '\n\n</div>', intro, count=1)
+    # Keep the reviewed introduction and portfolio link unchanged.
     parts = [intro.rstrip() + '\n\n', heading('01','TECH ARSENAL')]
     for name, key, _ in GROUPS[:3]:
         parts.append(f'<img src="./assets/rzy-category-{key}.svg" width="100%" alt="{esc(name)}" />\n\n')
         parts.append('<p align="left">\n')
         parts.append('\n'.join(f'<img src="./assets/rzy-badge-{key}-{slug(it["name"])}.svg" '
-                               f'height="22" alt="{esc(it["name"])}" title="{esc(it["name"])}" />'
+                               f'height="38" alt="{esc(it["name"])}" title="{esc(it["name"])}" />'
                                for it in manifest['logo_groups'][name]))
         parts.append('\n</p>\n\n')
     parts.append(heading('02','AI TOOLS'))
     parts.append('<p align="left">\n')
     parts.append('\n'.join(f'<img src="./assets/rzy-badge-ai-{slug(it["name"])}.svg" '
-                           f'height="22" alt="{esc(it["name"])}" title="{esc(it["name"])}" />'
+                           f'height="38" alt="{esc(it["name"])}" title="{esc(it["name"])}" />'
                            for it in manifest['logo_groups']['AI Tools']))
     parts.append('\n</p>\n\n')
     parts.append(heading('03','AI EXPERTISE'))

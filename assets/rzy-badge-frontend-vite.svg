@@ -1,4 +1,4 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="99" height="32" viewBox="0 0 99 32" role="img" aria-label="Vite">
 <title>Vite</title>
-<path d="M6 1H98V25L92 31H1V6Z" fill="#0A152C" stroke="#FF4D73" stroke-width="1.5"/><image x="10" y="6" width="20" height="20" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjggMTI4Ij48cGF0aCBmaWxsPSIjMDA2YmZmIiBkPSJNMTI4IDMuODMgNDguNzIgMjIuNTQ3IDM2Ljk3NyAxMjQuMTdaTTM5LjQ2NCAyNC4yNjQgMCAzMy4xNjdsMzUuNjU4IDkwLjYwNFoiLz48L3N2Zz4K"/><text x="40" y="22.8" fill="#EAF1FF" font-size="16.8" font-family="DejaVu Sans Mono,monospace">Vite</text>
+<path d="M6 1H98V25L92 31H1V6Z" fill="#0A152C" stroke="#FF4D73" stroke-width="1" stroke-opacity=".78"/><image x="10" y="6" width="20" height="20" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjggMTI4Ij48cGF0aCBmaWxsPSIjMDA2YmZmIiBkPSJNMTI4IDMuODMgNDguNzIgMjIuNTQ3IDM2Ljk3NyAxMjQuMTdaTTM5LjQ2NCAyNC4yNjQgMCAzMy4xNjdsMzUuNjU4IDkwLjYwNFoiLz48L3N2Zz4K"/><text x="40" y="22.8" fill="#EAF1FF" font-size="16.8" font-family="DejaVu Sans Mono,monospace">Vite</text>
 </svg>
