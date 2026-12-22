@@ -3,7 +3,7 @@
 <img src="./assets/hero-forward.svg" width="100%" alt="RZY — Fullstack Developer / AI Engineering. Animated industrial gearbox." />
 
 <p align="center">
-  <a href="https://rzy.is-a.dev/"><strong>✦ ENTER MY INTERACTIVE PORTFOLIO ✦</strong></a>
+  <a href="https://rzy.is-a.dev/"><img src="./assets/rzy-portfolio-cta.svg" width="302" alt="Enter my interactive portfolio" /></a>
 </p>
 
 <p align="center">I'm driven by <strong>curiosity</strong>, especially about AI and how things work beneath the surface. I <strong>question assumptions</strong>, <strong>challenge my own ideas</strong>, and change my mind when evidence demands it.</p>
@@ -84,7 +84,13 @@
 
 <h2 id="rzy-section-04"><img src="./assets/rzy-section-04.svg" width="100%" alt="04 // CONNECT" /></h2>
 
-**[Portfolio](https://rzy.is-a.dev/)** · **[GitHub](https://github.com/count-rzy)** · **[LinkedIn](https://www.linkedin.com/in/suren-ayvazyan-rzy/)** · **[Repositories](https://github.com/count-rzy?tab=repositories)** · **[Telegram](https://t.me/count_rzy)**
+<p align="center">
+  <a href="https://rzy.is-a.dev/"><img src="./assets/rzy-connect-portfolio.svg" height="34" alt="Portfolio" /></a>
+  <a href="https://github.com/count-rzy"><img src="./assets/rzy-connect-github.svg" height="34" alt="GitHub" /></a>
+  <a href="https://www.linkedin.com/in/suren-ayvazyan-rzy/"><img src="./assets/rzy-connect-linkedin.svg" height="34" alt="LinkedIn" /></a>
+  <a href="https://github.com/count-rzy?tab=repositories"><img src="./assets/rzy-connect-repos.svg" height="34" alt="Repositories" /></a>
+  <a href="https://t.me/count_rzy"><img src="./assets/rzy-connect-telegram.svg" height="34" alt="Telegram" /></a>
+</p>
 
 <div align="center">
 

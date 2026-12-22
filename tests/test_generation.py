@@ -56,18 +56,30 @@ class ReadmeTests(unittest.TestCase):
 
     def test_compact_badges_and_category_header(self):
         self.assertEqual(README.count('rzy-badge-'),34)
-        self.assertEqual(README.count('height="22" alt='),34)
+        self.assertEqual(README.count('height="38" alt='),34)
         for name in ('HTML5','Django REST Framework','Google Antigravity','Qwen'):
             self.assertIn(f'alt="{name}"',README)
         for file in (ROOT/'assets').glob('rzy-badge-*.svg'):
             svg=ET.parse(file).getroot()
-            self.assertEqual(svg.attrib['height'],'22')
-            self.assertLessEqual(int(svg.attrib['width']),190)
+            self.assertEqual(svg.attrib['height'],'32')
+            self.assertLessEqual(int(svg.attrib['width']),290)
             outline=svg.find('{http://www.w3.org/2000/svg}path')
             self.assertEqual(outline.attrib['fill'],'#0A152C')
-            self.assertIn('21.25H.75V4Z',outline.attrib['d'])
+            self.assertIn('31H1V6Z',outline.attrib['d'])
+            self.assertEqual(outline.attrib['stroke-width'],'1')
+            self.assertEqual(outline.attrib['stroke-opacity'],'.78')
         for group in ('frontend','backend','tools'):
-            self.assertEqual(ET.parse(ROOT/f'assets/rzy-category-{group}.svg').getroot().attrib['height'],'39')
+            self.assertEqual(ET.parse(ROOT/f'assets/rzy-category-{group}.svg').getroot().attrib['height'],'32')
+
+    def test_portfolio_and_connect_links(self):
+        self.assertIn('https://rzy.is-a.dev/', README)
+        self.assertIn('https://www.linkedin.com/in/suren-ayvazyan-rzy/', README)
+        self.assertIn('https://t.me/count_rzy', README)
+        self.assertEqual(README.count('rzy-connect-'), 5)
+        self.assertEqual(README.count('rzy-portfolio-cta.svg'), 1)
+        for ref in re.findall(r'src="\./([^"]+\.svg)"', README):
+            self.assertTrue((ROOT/ref).is_file(), ref)
+        self.assertIn('prefers-reduced-motion', (ROOT/'assets/rzy-portfolio-cta.svg').read_text(encoding='utf-8'))
 
     def test_hero_role_label_matches_readme(self):
         hero=(ROOT/'assets/hero-forward.svg').read_text(encoding='utf-8')
