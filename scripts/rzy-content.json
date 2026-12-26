@@ -34,12 +34,26 @@
         "tag": "<img align=\"center\" alt=\"Vite\" title=\"Vite\" width=\"38\" height=\"38\" src=\"https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/vite/vite-original.svg\" />"
       },
       {
+        "name": "Tailwind CSS",
+        "tag": "<img align=\"center\" alt=\"Tailwind CSS\" title=\"Tailwind CSS\" width=\"38\" height=\"38\" src=\"https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/tailwindcss/tailwindcss-original.svg\" />"
+      }
+    ],
+    "Creative Engineering": [
+      {
         "name": "Three.js",
         "tag": "<img align=\"center\" alt=\"Three.js\" title=\"Three.js\" width=\"38\" height=\"38\" src=\"https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/threejs/threejs-original.svg\" />"
       },
       {
-        "name": "Tailwind CSS",
-        "tag": "<img align=\"center\" alt=\"Tailwind CSS\" title=\"Tailwind CSS\" width=\"38\" height=\"38\" src=\"https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/tailwindcss/tailwindcss-original.svg\" />"
+        "name": "GSAP",
+        "tag": "<img align=\"center\" alt=\"GSAP\" title=\"GSAP\" width=\"38\" height=\"38\" src=\"https://raw.githubusercontent.com/simple-icons/simple-icons/develop/icons/gsap.svg\" />"
+      },
+      {
+        "name": "SVG",
+        "tag": "<img align=\"center\" alt=\"SVG\" title=\"SVG\" width=\"38\" height=\"38\" src=\"https://raw.githubusercontent.com/simple-icons/simple-icons/develop/icons/svg.svg\" />"
+      },
+      {
+        "name": "WebGL",
+        "tag": "<img align=\"center\" alt=\"WebGL\" title=\"WebGL\" width=\"38\" height=\"38\" src=\"https://raw.githubusercontent.com/devicons/devicon/master/icons/webgl/webgl-original.svg\" />"
       }
     ],
     "Backend & Data": [
@@ -62,6 +76,36 @@
       {
         "name": "Node.js",
         "tag": "<img align=\"center\" alt=\"Node.js\" title=\"Node.js\" width=\"38\" height=\"38\" src=\"https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nodejs/nodejs-original.svg\" />"
+      },
+      {
+        "name": "SQL",
+        "tag": "<img align=\"center\" alt=\"SQL\" title=\"SQL\" width=\"38\" height=\"38\" src=\"./assets/rzy-logo-source/backend-sql.svg\" />"
+      },
+      {
+        "name": "SQLite",
+        "tag": "<img align=\"center\" alt=\"SQLite\" title=\"SQLite\" width=\"38\" height=\"38\" src=\"https://raw.githubusercontent.com/devicons/devicon/master/icons/sqlite/sqlite-original.svg\" />"
+      },
+      {
+        "name": "REST API",
+        "tag": "<img align=\"center\" alt=\"REST API\" title=\"REST API\" width=\"38\" height=\"38\" src=\"./assets/rzy-logo-source/backend-rest-api.svg\" />"
+      }
+    ],
+    "Deployment & CI/CD": [
+      {
+        "name": "Docker",
+        "tag": "<img align=\"center\" alt=\"Docker\" title=\"Docker\" width=\"38\" height=\"38\" src=\"https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/docker/docker-original.svg\" />"
+      },
+      {
+        "name": "GitHub Actions",
+        "tag": "<img align=\"center\" alt=\"GitHub Actions\" title=\"GitHub Actions\" width=\"38\" height=\"38\" src=\"https://raw.githubusercontent.com/devicons/devicon/master/icons/githubactions/githubactions-original.svg\" />"
+      },
+      {
+        "name": "GitHub Pages",
+        "tag": "<img align=\"center\" alt=\"GitHub Pages\" title=\"GitHub Pages\" width=\"38\" height=\"38\" src=\"https://raw.githubusercontent.com/simple-icons/simple-icons/develop/icons/githubpages.svg\" />"
+      },
+      {
+        "name": "Cloudflare Pages",
+        "tag": "<img align=\"center\" alt=\"Cloudflare Pages\" title=\"Cloudflare Pages\" width=\"38\" height=\"38\" src=\"https://raw.githubusercontent.com/simple-icons/simple-icons/develop/icons/cloudflarepages.svg\" />"
       }
     ],
     "Tools": [
@@ -86,10 +130,6 @@
         "tag": "<img align=\"center\" alt=\"Playwright\" title=\"Playwright\" width=\"38\" height=\"38\" src=\"https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/playwright/playwright-original.svg\" />"
       },
       {
-        "name": "Docker",
-        "tag": "<img align=\"center\" alt=\"Docker\" title=\"Docker\" width=\"38\" height=\"38\" src=\"https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/docker/docker-original.svg\" />"
-      },
-      {
         "name": "Figma",
         "tag": "<img align=\"center\" alt=\"Figma\" title=\"Figma\" width=\"38\" height=\"38\" src=\"https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/figma/figma-original.svg\" />"
       },
@@ -100,6 +140,22 @@
       {
         "name": "Neovim",
         "tag": "<img align=\"center\" alt=\"Neovim\" title=\"Neovim\" width=\"38\" height=\"38\" src=\"https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/neovim/neovim-original.svg\" />"
+      },
+      {
+        "name": "PowerShell",
+        "tag": "<img align=\"center\" alt=\"PowerShell\" title=\"PowerShell\" width=\"38\" height=\"38\" src=\"https://raw.githubusercontent.com/devicons/devicon/master/icons/powershell/powershell-original.svg\" />"
+      },
+      {
+        "name": "GitHub CLI",
+        "tag": "<img align=\"center\" alt=\"GitHub CLI\" title=\"GitHub CLI\" width=\"38\" height=\"38\" src=\"./assets/rzy-logo-source/tools-github-cli.svg\" />"
+      },
+      {
+        "name": "npm",
+        "tag": "<img align=\"center\" alt=\"npm\" title=\"npm\" width=\"38\" height=\"38\" src=\"https://raw.githubusercontent.com/devicons/devicon/master/icons/npm/npm-original-wordmark.svg\" />"
+      },
+      {
+        "name": "ESLint",
+        "tag": "<img align=\"center\" alt=\"ESLint\" title=\"ESLint\" width=\"38\" height=\"38\" src=\"https://raw.githubusercontent.com/devicons/devicon/master/icons/eslint/eslint-original.svg\" />"
       }
     ],
     "AI Tools": [
@@ -142,6 +198,14 @@
       {
         "name": "Qwen",
         "tag": "<img align=\"center\" alt=\"Qwen\" title=\"Qwen\" width=\"42\" height=\"42\" src=\"https://raw.githubusercontent.com/lobehub/lobe-icons/refs/heads/master/packages/static-png/dark/qwen-color.png\" />"
+      },
+      {
+        "name": "OpenCode",
+        "tag": "<img align=\"center\" alt=\"OpenCode\" title=\"OpenCode\" width=\"38\" height=\"38\" src=\"https://raw.githubusercontent.com/simple-icons/simple-icons/develop/icons/opencode.svg\" />"
+      },
+      {
+        "name": "Grok Build",
+        "tag": "<img align=\"center\" alt=\"Grok Build\" title=\"Grok Build\" width=\"38\" height=\"38\" src=\"https://raw.githubusercontent.com/lobehub/lobe-icons/refs/heads/master/packages/static-png/dark/grok.png\" />"
       }
     ]
   },

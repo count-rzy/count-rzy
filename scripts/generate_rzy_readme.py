@@ -22,10 +22,12 @@ from xml.etree import ElementTree as ET
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
-DEFAULT_COLORS = {'red': '#FF4D73', 'blue': '#3D8BFF', 'gold': '#D8B04C', 'steel': '#7596C2'}
+DEFAULT_COLORS = {'red': '#FF4D73', 'blue': '#3D8BFF', 'gold': '#D8B04C', 'steel': '#7596C2', 'violet': '#B77AFF', 'teal': '#36D6C0'}
 COLORS = DEFAULT_COLORS.copy()
 GROUPS = [('Frontend', 'frontend', 'red'),
+          ('Creative Engineering', 'creative', 'violet'),
           ('Backend & Data', 'backend', 'blue'),
+          ('Deployment & CI/CD', 'deployment', 'teal'),
           ('Tools', 'tools', 'steel'),
           ('AI Tools', 'ai', 'gold')]
 TITLES = [('01', 'TECH ARSENAL', 'red'),
@@ -38,7 +40,8 @@ STALE = [f'assets/rzy-ai-label-{label}.svg' for label in
           'gemini','google-antigravity','kimi','qwen')]
 STALE += ['assets/rzy-section-05.svg',
           'assets/rzy-dev-frontend.svg', 'assets/rzy-dev-backend.svg',
-          'assets/rzy-dev-engineering-workflow.svg']
+          'assets/rzy-dev-engineering-workflow.svg',
+          'assets/rzy-badge-frontend-three-js.svg', 'assets/rzy-badge-tools-docker.svg']
 AI_BODY = ('**AI-assisted engineering:** I use multiple models for planning, implementation, '
            'debugging and code review, then validate outputs with tests and security-minded '
            'checks. I remain responsible for the final implementation.\n\n'
@@ -129,7 +132,8 @@ def badge(name: str, color: str, source: Path, is_ai: bool) -> str:
 
     plate = ('<rect x="8" y="5" width="24" height="22" rx="2" fill="#DCE6EF"/>'
              if name in ('Next.js', 'GitHub', 'Three.js', 'Django',
-                         'Django REST Framework', 'Bash') else '')
+                         'Django REST Framework', 'Bash', 'GSAP', 'SVG',
+                         'GitHub Pages', 'Cloudflare Pages', 'OpenCode', 'WebGL') else '')
     text = color if is_ai else '#EAF1FF'
     body = (f'<path d="M6 1H{width-1}V25L{width-7} 31H1V6Z" '
             f'fill="#0A152C" stroke="{color}" stroke-width="1" stroke-opacity=".78"/>'
@@ -161,7 +165,7 @@ def compose(readme: str, manifest: dict) -> str:
     intro, old = sections(readme)
     # Keep the reviewed introduction and portfolio link unchanged.
     parts = [intro.rstrip() + '\n\n', heading('01','TECH ARSENAL')]
-    for name, key, _ in GROUPS[:3]:
+    for name, key, _ in GROUPS[:-1]:
         parts.append(f'<img src="./assets/rzy-category-{key}.svg" width="100%" alt="{esc(name)}" />\n\n')
         parts.append('<p align="left">\n')
         parts.append('\n'.join(f'<img src="./assets/rzy-badge-{key}-{slug(it["name"])}.svg" '
@@ -193,7 +197,7 @@ def generate(root: Path, readme: str, manifest: dict) -> dict[str,str]:
     result = {}
     for n, name, key in TITLES:
         result[f'assets/rzy-section-{n}.svg'] = header(n, name, key)
-    for name, key, color in GROUPS[:3]:
+    for name, key, color in GROUPS[:-1]:
         result[f'assets/rzy-category-{key}.svg'] = category(name.upper(), COLORS[color])
     for name, key, color in GROUPS:
         for it in manifest['logo_groups'][name]:

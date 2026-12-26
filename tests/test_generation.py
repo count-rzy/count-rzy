@@ -13,14 +13,16 @@ ROOT=Path(__file__).resolve().parents[1]
 README=(ROOT/'README.md').read_text(encoding='utf-8')
 MANIFEST=json.loads((ROOT/'scripts/rzy-content.json').read_text(encoding='utf-8'))
 THEME=json.loads((ROOT/'scripts/rzy-theme.json').read_text(encoding='utf-8'))
+GROUPS=[('Frontend','frontend'),('Creative Engineering','creative'),
+        ('Backend & Data','backend'),('Deployment & CI/CD','deployment'),
+        ('Tools','tools'),('AI Tools','ai')]
 
 
 class ReadmeTests(unittest.TestCase):
     def test_original_icons_preserved_byte_exact(self):
         self.assertEqual([len(MANIFEST['logo_groups'][k]) for k in
-                          ['Frontend','Backend & Data','Tools','AI Tools']], [10,5,9,10])
-        for group,key in [('Frontend','frontend'),('Backend & Data','backend'),
-                          ('Tools','tools'),('AI Tools','ai')]:
+                          [name for name, _ in GROUPS]], [9,4,8,4,12,12])
+        for group,key in GROUPS:
             for item in MANIFEST['logo_groups'][group]:
                 s=re.sub(r'[^a-z0-9]+','-',item['name'].lower()).strip('-')
                 badge=ROOT/f'assets/rzy-badge-{key}-{s}.svg'
@@ -37,9 +39,7 @@ class ReadmeTests(unittest.TestCase):
 
 
     def test_no_placeholder_logos(self):
-        for group, key in [('Frontend', 'frontend'),
-                           ('Backend & Data', 'backend'),
-                           ('Tools', 'tools'), ('AI Tools', 'ai')]:
+        for group, key in GROUPS:
             for item in MANIFEST['logo_groups'][group]:
                 slug=re.sub(r'[^a-z0-9]+', '-', item['name'].lower()).strip('-')
                 prefix=ROOT/'assets/rzy-logo-source'/f'{key}-{slug}'
@@ -55,8 +55,8 @@ class ReadmeTests(unittest.TestCase):
                     self.assertNotIn(b'<circle cx="10" cy="10" r="9" fill="red"', raw)
 
     def test_compact_badges_and_category_header(self):
-        self.assertEqual(README.count('rzy-badge-'),34)
-        self.assertEqual(README.count('height="38" alt='),34)
+        self.assertEqual(README.count('rzy-badge-'),49)
+        self.assertEqual(README.count('height="38" alt='),49)
         for name in ('HTML5','Django REST Framework','Google Antigravity','Qwen'):
             self.assertIn(f'alt="{name}"',README)
         for file in (ROOT/'assets').glob('rzy-badge-*.svg'):
@@ -68,8 +68,32 @@ class ReadmeTests(unittest.TestCase):
             self.assertIn('31H1V6Z',outline.attrib['d'])
             self.assertEqual(outline.attrib['stroke-width'],'1')
             self.assertEqual(outline.attrib['stroke-opacity'],'.78')
-        for group in ('frontend','backend','tools'):
+        for group in ('frontend','creative','backend','deployment','tools'):
             self.assertEqual(ET.parse(ROOT/f'assets/rzy-category-{group}.svg').getroot().attrib['height'],'32')
+
+    def test_exact_stack_and_no_duplicates(self):
+        expected = {
+            'Frontend': ['HTML5','CSS3','JavaScript','TypeScript','React','Next.js','Sass','Vite','Tailwind CSS'],
+            'Creative Engineering': ['Three.js','GSAP','SVG','WebGL'],
+            'Backend & Data': ['Python','Django','Django REST Framework','PostgreSQL','Node.js','SQL','SQLite','REST API'],
+            'Deployment & CI/CD': ['Docker','GitHub Actions','GitHub Pages','Cloudflare Pages'],
+            'Tools': ['Git','GitHub','VS Code','Postman','Playwright','Figma','Bash','Neovim','PowerShell','GitHub CLI','npm','ESLint'],
+            'AI Tools': ['Cursor IDE','ChatGPT','Codex','Claude','Claude Code','Grok','Gemini','Google Antigravity','Kimi','Qwen','OpenCode','Grok Build']
+        }
+        actual = {group: [item['name'] for item in items] for group,items in MANIFEST['logo_groups'].items()}
+        self.assertEqual(actual,expected)
+        labels = [label for names in actual.values() for label in names]
+        self.assertEqual(len(labels),len(set(labels)))
+        self.assertEqual(re.findall(r'rzy-badge-[^"]+\.svg" height="38" alt="([^"]+)"',README),labels)
+        self.assertEqual(len(list((ROOT/'assets').glob('rzy-badge-*.svg'))),len(labels))
+        for group, color in [('creative','violet'),('deployment','teal')]:
+            header=(ROOT/f'assets/rzy-category-{group}.svg').read_text()
+            self.assertIn(THEME[color],header)
+            for badge in (ROOT/'assets').glob(f'rzy-badge-{group}-*.svg'):
+                self.assertIn(THEME[color],badge.read_text())
+        for old in ('frontend-three-js','tools-docker'):
+            self.assertFalse((ROOT/f'assets/rzy-badge-{old}.svg').exists())
+            self.assertFalse((ROOT/f'assets/rzy-logo-source/{old}.svg').exists())
 
     def test_portfolio_and_connect_links(self):
         self.assertIn('https://rzy.is-a.dev/', README)

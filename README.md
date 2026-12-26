@@ -25,8 +25,16 @@
 <img src="./assets/rzy-badge-frontend-next-js.svg" height="38" alt="Next.js" title="Next.js" />
 <img src="./assets/rzy-badge-frontend-sass.svg" height="38" alt="Sass" title="Sass" />
 <img src="./assets/rzy-badge-frontend-vite.svg" height="38" alt="Vite" title="Vite" />
-<img src="./assets/rzy-badge-frontend-three-js.svg" height="38" alt="Three.js" title="Three.js" />
 <img src="./assets/rzy-badge-frontend-tailwind-css.svg" height="38" alt="Tailwind CSS" title="Tailwind CSS" />
+</p>
+
+<img src="./assets/rzy-category-creative.svg" width="100%" alt="Creative Engineering" />
+
+<p align="left">
+<img src="./assets/rzy-badge-creative-three-js.svg" height="38" alt="Three.js" title="Three.js" />
+<img src="./assets/rzy-badge-creative-gsap.svg" height="38" alt="GSAP" title="GSAP" />
+<img src="./assets/rzy-badge-creative-svg.svg" height="38" alt="SVG" title="SVG" />
+<img src="./assets/rzy-badge-creative-webgl.svg" height="38" alt="WebGL" title="WebGL" />
 </p>
 
 <img src="./assets/rzy-category-backend.svg" width="100%" alt="Backend &amp; Data" />
@@ -37,6 +45,18 @@
 <img src="./assets/rzy-badge-backend-django-rest-framework.svg" height="38" alt="Django REST Framework" title="Django REST Framework" />
 <img src="./assets/rzy-badge-backend-postgresql.svg" height="38" alt="PostgreSQL" title="PostgreSQL" />
 <img src="./assets/rzy-badge-backend-node-js.svg" height="38" alt="Node.js" title="Node.js" />
+<img src="./assets/rzy-badge-backend-sql.svg" height="38" alt="SQL" title="SQL" />
+<img src="./assets/rzy-badge-backend-sqlite.svg" height="38" alt="SQLite" title="SQLite" />
+<img src="./assets/rzy-badge-backend-rest-api.svg" height="38" alt="REST API" title="REST API" />
+</p>
+
+<img src="./assets/rzy-category-deployment.svg" width="100%" alt="Deployment &amp; CI/CD" />
+
+<p align="left">
+<img src="./assets/rzy-badge-deployment-docker.svg" height="38" alt="Docker" title="Docker" />
+<img src="./assets/rzy-badge-deployment-github-actions.svg" height="38" alt="GitHub Actions" title="GitHub Actions" />
+<img src="./assets/rzy-badge-deployment-github-pages.svg" height="38" alt="GitHub Pages" title="GitHub Pages" />
+<img src="./assets/rzy-badge-deployment-cloudflare-pages.svg" height="38" alt="Cloudflare Pages" title="Cloudflare Pages" />
 </p>
 
 <img src="./assets/rzy-category-tools.svg" width="100%" alt="Tools" />
@@ -47,10 +67,13 @@
 <img src="./assets/rzy-badge-tools-vs-code.svg" height="38" alt="VS Code" title="VS Code" />
 <img src="./assets/rzy-badge-tools-postman.svg" height="38" alt="Postman" title="Postman" />
 <img src="./assets/rzy-badge-tools-playwright.svg" height="38" alt="Playwright" title="Playwright" />
-<img src="./assets/rzy-badge-tools-docker.svg" height="38" alt="Docker" title="Docker" />
 <img src="./assets/rzy-badge-tools-figma.svg" height="38" alt="Figma" title="Figma" />
 <img src="./assets/rzy-badge-tools-bash.svg" height="38" alt="Bash" title="Bash" />
 <img src="./assets/rzy-badge-tools-neovim.svg" height="38" alt="Neovim" title="Neovim" />
+<img src="./assets/rzy-badge-tools-powershell.svg" height="38" alt="PowerShell" title="PowerShell" />
+<img src="./assets/rzy-badge-tools-github-cli.svg" height="38" alt="GitHub CLI" title="GitHub CLI" />
+<img src="./assets/rzy-badge-tools-npm.svg" height="38" alt="npm" title="npm" />
+<img src="./assets/rzy-badge-tools-eslint.svg" height="38" alt="ESLint" title="ESLint" />
 </p>
 
 <h2 id="rzy-section-02"><img src="./assets/rzy-section-02.svg" width="100%" alt="02 // AI TOOLS" /></h2>
@@ -66,6 +89,8 @@
 <img src="./assets/rzy-badge-ai-google-antigravity.svg" height="38" alt="Google Antigravity" title="Google Antigravity" />
 <img src="./assets/rzy-badge-ai-kimi.svg" height="38" alt="Kimi" title="Kimi" />
 <img src="./assets/rzy-badge-ai-qwen.svg" height="38" alt="Qwen" title="Qwen" />
+<img src="./assets/rzy-badge-ai-opencode.svg" height="38" alt="OpenCode" title="OpenCode" />
+<img src="./assets/rzy-badge-ai-grok-build.svg" height="38" alt="Grok Build" title="Grok Build" />
 </p>
 
 <h2 id="rzy-section-03"><img src="./assets/rzy-section-03.svg" width="100%" alt="03 // AI EXPERTISE" /></h2>
