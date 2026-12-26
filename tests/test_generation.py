@@ -56,7 +56,7 @@ class ReadmeTests(unittest.TestCase):
 
     def test_compact_badges_and_category_header(self):
         self.assertEqual(README.count('rzy-badge-'),50)
-        self.assertEqual(README.count('height="38" alt='),50)
+        self.assertEqual(README.count('height="30" alt='),50)
         for name in ('HTML5','Django REST Framework','Google Antigravity','Qwen'):
             self.assertIn(f'alt="{name}"',README)
         for file in (ROOT/'assets').glob('rzy-badge-*.svg'):
@@ -73,18 +73,18 @@ class ReadmeTests(unittest.TestCase):
 
     def test_exact_stack_and_no_duplicates(self):
         expected = {
-            'Frontend': ['HTML5','CSS3','JavaScript','TypeScript','React','Next.js','Sass','Vite','Tailwind CSS'],
-            'Creative Engineering': ['Three.js','GSAP','SVG','WebGL'],
-            'Backend & Data': ['Python','Django','Django REST Framework','PostgreSQL','Node.js','SQL','SQLite','REST API','Rust'],
+            'Frontend': ['HTML5','CSS3','Sass','Tailwind CSS','JavaScript','TypeScript','React','Next.js','Vite'],
+            'Creative Engineering': ['SVG','WebGL','Three.js','GSAP'],
+            'Backend & Data': ['Python','Django','Django REST Framework','REST API','Rust','Node.js','SQL','PostgreSQL','SQLite'],
             'Deployment & CI/CD': ['Docker','GitHub Actions','GitHub Pages','Cloudflare Pages'],
-            'Tools': ['Git','GitHub','VS Code','Postman','Playwright','Figma','Bash','Neovim','PowerShell','GitHub CLI','npm','ESLint'],
-            'AI Tools': ['Cursor IDE','ChatGPT','Codex','Claude','Claude Code','Grok','Gemini','Google Antigravity','Kimi','Qwen','OpenCode','Grok Build']
+            'Tools': ['Git','GitHub','GitHub CLI','Bash','PowerShell','VS Code','Neovim','npm','ESLint','Postman','Playwright','Figma'],
+            'AI Tools': ['ChatGPT','Claude','Gemini','Grok','Kimi','Qwen','Cursor IDE','Google Antigravity','OpenCode','Codex','Claude Code','Grok Build']
         }
         actual = {group: [item['name'] for item in items] for group,items in MANIFEST['logo_groups'].items()}
         self.assertEqual(actual,expected)
         labels = [label for names in actual.values() for label in names]
         self.assertEqual(len(labels),len(set(labels)))
-        self.assertEqual(re.findall(r'rzy-badge-[^"]+\.svg" height="38" alt="([^"]+)"',README),labels)
+        self.assertEqual(re.findall(r'rzy-badge-[^"]+\.svg" height="30" alt="([^"]+)"',README),labels)
         self.assertEqual(len(list((ROOT/'assets').glob('rzy-badge-*.svg'))),len(labels))
         for group, color in [('creative','violet'),('deployment','teal')]:
             header=(ROOT/f'assets/rzy-category-{group}.svg').read_text()
@@ -94,6 +94,14 @@ class ReadmeTests(unittest.TestCase):
         for old in ('frontend-three-js','tools-docker'):
             self.assertFalse((ROOT/f'assets/rzy-badge-{old}.svg').exists())
             self.assertFalse((ROOT/f'assets/rzy-logo-source/{old}.svg').exists())
+
+    def test_centered_logical_rows(self):
+        groups = re.findall(r'<p align="center">\s*(<img src="\./assets/rzy-badge-.*?</p>)', README, re.S)
+        self.assertEqual(len(groups), 6)
+        expected = [(4,5),(4,),(4,5),(4,),(5,4,3),(6,3,3)]
+        self.assertEqual([tuple(row.count('rzy-badge-') for row in group.split('<br />'))
+                          for group in groups], expected)
+        self.assertNotIn('<p align="left">', README)
 
     def test_portfolio_and_connect_links(self):
         self.assertIn('https://rzy.is-a.dev/', README)
