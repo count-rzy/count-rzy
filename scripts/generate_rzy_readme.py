@@ -30,6 +30,16 @@ GROUPS = [('Frontend', 'frontend', 'red'),
           ('Deployment & CI/CD', 'deployment', 'teal'),
           ('Tools', 'tools', 'steel'),
           ('AI Tools', 'ai', 'gold')]
+BADGE_HEIGHT = 30
+# Intentional line groups: related tools stay together; narrow screens naturally wrap.
+BADGE_ROWS = {
+    'Frontend': (4, 5),
+    'Creative Engineering': (4,),
+    'Backend & Data': (4, 5),
+    'Deployment & CI/CD': (4,),
+    'Tools': (5, 4, 3),
+    'AI Tools': (6, 3, 3),
+}
 TITLES = [('01', 'TECH ARSENAL', 'red'),
           ('02', 'AI TOOLS', 'gold'),
           ('03', 'AI EXPERTISE', 'blue'),
@@ -161,23 +171,31 @@ def sections(readme: str) -> tuple[str, dict[str,str]]:
     return prefix, body
 
 
+def badge_group(name: str, key: str, manifest: dict) -> str:
+    items = manifest['logo_groups'][name]
+    sizes = BADGE_ROWS[name]
+    if sum(sizes) != len(items):
+        raise ValueError(f'Row layout does not match {name}')
+    rows = []
+    offset = 0
+    for size in sizes:
+        rows.append('\n'.join(
+            f'<img src="./assets/rzy-badge-{key}-{slug(it["name"])}.svg" '
+            f'height="{BADGE_HEIGHT}" alt="{esc(it["name"])}" title="{esc(it["name"])}" />'
+            for it in items[offset:offset+size]))
+        offset += size
+    return '<p align="center">\n' + '\n<br />\n'.join(rows) + '\n</p>\n\n'
+
+
 def compose(readme: str, manifest: dict) -> str:
     intro, old = sections(readme)
     # Keep the reviewed introduction and portfolio link unchanged.
     parts = [intro.rstrip() + '\n\n', heading('01','TECH ARSENAL')]
     for name, key, _ in GROUPS[:-1]:
         parts.append(f'<img src="./assets/rzy-category-{key}.svg" width="100%" alt="{esc(name)}" />\n\n')
-        parts.append('<p align="left">\n')
-        parts.append('\n'.join(f'<img src="./assets/rzy-badge-{key}-{slug(it["name"])}.svg" '
-                               f'height="38" alt="{esc(it["name"])}" title="{esc(it["name"])}" />'
-                               for it in manifest['logo_groups'][name]))
-        parts.append('\n</p>\n\n')
+        parts.append(badge_group(name, key, manifest))
     parts.append(heading('02','AI TOOLS'))
-    parts.append('<p align="left">\n')
-    parts.append('\n'.join(f'<img src="./assets/rzy-badge-ai-{slug(it["name"])}.svg" '
-                           f'height="38" alt="{esc(it["name"])}" title="{esc(it["name"])}" />'
-                           for it in manifest['logo_groups']['AI Tools']))
-    parts.append('\n</p>\n\n')
+    parts.append(badge_group('AI Tools', 'ai', manifest))
     parts.append(heading('03','AI EXPERTISE'))
     # Preserve the exact existing animated illustration markup, not its long prose.
     match = re.search(r'<div align="center">\s*<img src="\./assets/ai-industrial\.svg".*?</div>', old['03'], re.S)

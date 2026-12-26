@@ -16,82 +16,88 @@
 
 <img src="./assets/rzy-category-frontend.svg" width="100%" alt="Frontend" />
 
-<p align="left">
-<img src="./assets/rzy-badge-frontend-html5.svg" height="38" alt="HTML5" title="HTML5" />
-<img src="./assets/rzy-badge-frontend-css3.svg" height="38" alt="CSS3" title="CSS3" />
-<img src="./assets/rzy-badge-frontend-javascript.svg" height="38" alt="JavaScript" title="JavaScript" />
-<img src="./assets/rzy-badge-frontend-typescript.svg" height="38" alt="TypeScript" title="TypeScript" />
-<img src="./assets/rzy-badge-frontend-react.svg" height="38" alt="React" title="React" />
-<img src="./assets/rzy-badge-frontend-next-js.svg" height="38" alt="Next.js" title="Next.js" />
-<img src="./assets/rzy-badge-frontend-sass.svg" height="38" alt="Sass" title="Sass" />
-<img src="./assets/rzy-badge-frontend-vite.svg" height="38" alt="Vite" title="Vite" />
-<img src="./assets/rzy-badge-frontend-tailwind-css.svg" height="38" alt="Tailwind CSS" title="Tailwind CSS" />
+<p align="center">
+<img src="./assets/rzy-badge-frontend-html5.svg" height="30" alt="HTML5" title="HTML5" />
+<img src="./assets/rzy-badge-frontend-css3.svg" height="30" alt="CSS3" title="CSS3" />
+<img src="./assets/rzy-badge-frontend-sass.svg" height="30" alt="Sass" title="Sass" />
+<img src="./assets/rzy-badge-frontend-tailwind-css.svg" height="30" alt="Tailwind CSS" title="Tailwind CSS" />
+<br />
+<img src="./assets/rzy-badge-frontend-javascript.svg" height="30" alt="JavaScript" title="JavaScript" />
+<img src="./assets/rzy-badge-frontend-typescript.svg" height="30" alt="TypeScript" title="TypeScript" />
+<img src="./assets/rzy-badge-frontend-react.svg" height="30" alt="React" title="React" />
+<img src="./assets/rzy-badge-frontend-next-js.svg" height="30" alt="Next.js" title="Next.js" />
+<img src="./assets/rzy-badge-frontend-vite.svg" height="30" alt="Vite" title="Vite" />
 </p>
 
 <img src="./assets/rzy-category-creative.svg" width="100%" alt="Creative Engineering" />
 
-<p align="left">
-<img src="./assets/rzy-badge-creative-three-js.svg" height="38" alt="Three.js" title="Three.js" />
-<img src="./assets/rzy-badge-creative-gsap.svg" height="38" alt="GSAP" title="GSAP" />
-<img src="./assets/rzy-badge-creative-svg.svg" height="38" alt="SVG" title="SVG" />
-<img src="./assets/rzy-badge-creative-webgl.svg" height="38" alt="WebGL" title="WebGL" />
+<p align="center">
+<img src="./assets/rzy-badge-creative-svg.svg" height="30" alt="SVG" title="SVG" />
+<img src="./assets/rzy-badge-creative-webgl.svg" height="30" alt="WebGL" title="WebGL" />
+<img src="./assets/rzy-badge-creative-three-js.svg" height="30" alt="Three.js" title="Three.js" />
+<img src="./assets/rzy-badge-creative-gsap.svg" height="30" alt="GSAP" title="GSAP" />
 </p>
 
 <img src="./assets/rzy-category-backend.svg" width="100%" alt="Backend &amp; Data" />
 
-<p align="left">
-<img src="./assets/rzy-badge-backend-python.svg" height="38" alt="Python" title="Python" />
-<img src="./assets/rzy-badge-backend-django.svg" height="38" alt="Django" title="Django" />
-<img src="./assets/rzy-badge-backend-django-rest-framework.svg" height="38" alt="Django REST Framework" title="Django REST Framework" />
-<img src="./assets/rzy-badge-backend-postgresql.svg" height="38" alt="PostgreSQL" title="PostgreSQL" />
-<img src="./assets/rzy-badge-backend-node-js.svg" height="38" alt="Node.js" title="Node.js" />
-<img src="./assets/rzy-badge-backend-sql.svg" height="38" alt="SQL" title="SQL" />
-<img src="./assets/rzy-badge-backend-sqlite.svg" height="38" alt="SQLite" title="SQLite" />
-<img src="./assets/rzy-badge-backend-rest-api.svg" height="38" alt="REST API" title="REST API" />
-<img src="./assets/rzy-badge-backend-rust.svg" height="38" alt="Rust" title="Rust" />
+<p align="center">
+<img src="./assets/rzy-badge-backend-python.svg" height="30" alt="Python" title="Python" />
+<img src="./assets/rzy-badge-backend-django.svg" height="30" alt="Django" title="Django" />
+<img src="./assets/rzy-badge-backend-django-rest-framework.svg" height="30" alt="Django REST Framework" title="Django REST Framework" />
+<img src="./assets/rzy-badge-backend-rest-api.svg" height="30" alt="REST API" title="REST API" />
+<br />
+<img src="./assets/rzy-badge-backend-rust.svg" height="30" alt="Rust" title="Rust" />
+<img src="./assets/rzy-badge-backend-node-js.svg" height="30" alt="Node.js" title="Node.js" />
+<img src="./assets/rzy-badge-backend-sql.svg" height="30" alt="SQL" title="SQL" />
+<img src="./assets/rzy-badge-backend-postgresql.svg" height="30" alt="PostgreSQL" title="PostgreSQL" />
+<img src="./assets/rzy-badge-backend-sqlite.svg" height="30" alt="SQLite" title="SQLite" />
 </p>
 
 <img src="./assets/rzy-category-deployment.svg" width="100%" alt="Deployment &amp; CI/CD" />
 
-<p align="left">
-<img src="./assets/rzy-badge-deployment-docker.svg" height="38" alt="Docker" title="Docker" />
-<img src="./assets/rzy-badge-deployment-github-actions.svg" height="38" alt="GitHub Actions" title="GitHub Actions" />
-<img src="./assets/rzy-badge-deployment-github-pages.svg" height="38" alt="GitHub Pages" title="GitHub Pages" />
-<img src="./assets/rzy-badge-deployment-cloudflare-pages.svg" height="38" alt="Cloudflare Pages" title="Cloudflare Pages" />
+<p align="center">
+<img src="./assets/rzy-badge-deployment-docker.svg" height="30" alt="Docker" title="Docker" />
+<img src="./assets/rzy-badge-deployment-github-actions.svg" height="30" alt="GitHub Actions" title="GitHub Actions" />
+<img src="./assets/rzy-badge-deployment-github-pages.svg" height="30" alt="GitHub Pages" title="GitHub Pages" />
+<img src="./assets/rzy-badge-deployment-cloudflare-pages.svg" height="30" alt="Cloudflare Pages" title="Cloudflare Pages" />
 </p>
 
 <img src="./assets/rzy-category-tools.svg" width="100%" alt="Tools" />
 
-<p align="left">
-<img src="./assets/rzy-badge-tools-git.svg" height="38" alt="Git" title="Git" />
-<img src="./assets/rzy-badge-tools-github.svg" height="38" alt="GitHub" title="GitHub" />
-<img src="./assets/rzy-badge-tools-vs-code.svg" height="38" alt="VS Code" title="VS Code" />
-<img src="./assets/rzy-badge-tools-postman.svg" height="38" alt="Postman" title="Postman" />
-<img src="./assets/rzy-badge-tools-playwright.svg" height="38" alt="Playwright" title="Playwright" />
-<img src="./assets/rzy-badge-tools-figma.svg" height="38" alt="Figma" title="Figma" />
-<img src="./assets/rzy-badge-tools-bash.svg" height="38" alt="Bash" title="Bash" />
-<img src="./assets/rzy-badge-tools-neovim.svg" height="38" alt="Neovim" title="Neovim" />
-<img src="./assets/rzy-badge-tools-powershell.svg" height="38" alt="PowerShell" title="PowerShell" />
-<img src="./assets/rzy-badge-tools-github-cli.svg" height="38" alt="GitHub CLI" title="GitHub CLI" />
-<img src="./assets/rzy-badge-tools-npm.svg" height="38" alt="npm" title="npm" />
-<img src="./assets/rzy-badge-tools-eslint.svg" height="38" alt="ESLint" title="ESLint" />
+<p align="center">
+<img src="./assets/rzy-badge-tools-git.svg" height="30" alt="Git" title="Git" />
+<img src="./assets/rzy-badge-tools-github.svg" height="30" alt="GitHub" title="GitHub" />
+<img src="./assets/rzy-badge-tools-github-cli.svg" height="30" alt="GitHub CLI" title="GitHub CLI" />
+<img src="./assets/rzy-badge-tools-bash.svg" height="30" alt="Bash" title="Bash" />
+<img src="./assets/rzy-badge-tools-powershell.svg" height="30" alt="PowerShell" title="PowerShell" />
+<br />
+<img src="./assets/rzy-badge-tools-vs-code.svg" height="30" alt="VS Code" title="VS Code" />
+<img src="./assets/rzy-badge-tools-neovim.svg" height="30" alt="Neovim" title="Neovim" />
+<img src="./assets/rzy-badge-tools-npm.svg" height="30" alt="npm" title="npm" />
+<img src="./assets/rzy-badge-tools-eslint.svg" height="30" alt="ESLint" title="ESLint" />
+<br />
+<img src="./assets/rzy-badge-tools-postman.svg" height="30" alt="Postman" title="Postman" />
+<img src="./assets/rzy-badge-tools-playwright.svg" height="30" alt="Playwright" title="Playwright" />
+<img src="./assets/rzy-badge-tools-figma.svg" height="30" alt="Figma" title="Figma" />
 </p>
 
 <h2 id="rzy-section-02"><img src="./assets/rzy-section-02.svg" width="100%" alt="02 // AI TOOLS" /></h2>
 
-<p align="left">
-<img src="./assets/rzy-badge-ai-cursor-ide.svg" height="38" alt="Cursor IDE" title="Cursor IDE" />
-<img src="./assets/rzy-badge-ai-chatgpt.svg" height="38" alt="ChatGPT" title="ChatGPT" />
-<img src="./assets/rzy-badge-ai-codex.svg" height="38" alt="Codex" title="Codex" />
-<img src="./assets/rzy-badge-ai-claude.svg" height="38" alt="Claude" title="Claude" />
-<img src="./assets/rzy-badge-ai-claude-code.svg" height="38" alt="Claude Code" title="Claude Code" />
-<img src="./assets/rzy-badge-ai-grok.svg" height="38" alt="Grok" title="Grok" />
-<img src="./assets/rzy-badge-ai-gemini.svg" height="38" alt="Gemini" title="Gemini" />
-<img src="./assets/rzy-badge-ai-google-antigravity.svg" height="38" alt="Google Antigravity" title="Google Antigravity" />
-<img src="./assets/rzy-badge-ai-kimi.svg" height="38" alt="Kimi" title="Kimi" />
-<img src="./assets/rzy-badge-ai-qwen.svg" height="38" alt="Qwen" title="Qwen" />
-<img src="./assets/rzy-badge-ai-opencode.svg" height="38" alt="OpenCode" title="OpenCode" />
-<img src="./assets/rzy-badge-ai-grok-build.svg" height="38" alt="Grok Build" title="Grok Build" />
+<p align="center">
+<img src="./assets/rzy-badge-ai-chatgpt.svg" height="30" alt="ChatGPT" title="ChatGPT" />
+<img src="./assets/rzy-badge-ai-claude.svg" height="30" alt="Claude" title="Claude" />
+<img src="./assets/rzy-badge-ai-gemini.svg" height="30" alt="Gemini" title="Gemini" />
+<img src="./assets/rzy-badge-ai-grok.svg" height="30" alt="Grok" title="Grok" />
+<img src="./assets/rzy-badge-ai-kimi.svg" height="30" alt="Kimi" title="Kimi" />
+<img src="./assets/rzy-badge-ai-qwen.svg" height="30" alt="Qwen" title="Qwen" />
+<br />
+<img src="./assets/rzy-badge-ai-cursor-ide.svg" height="30" alt="Cursor IDE" title="Cursor IDE" />
+<img src="./assets/rzy-badge-ai-google-antigravity.svg" height="30" alt="Google Antigravity" title="Google Antigravity" />
+<img src="./assets/rzy-badge-ai-opencode.svg" height="30" alt="OpenCode" title="OpenCode" />
+<br />
+<img src="./assets/rzy-badge-ai-codex.svg" height="30" alt="Codex" title="Codex" />
+<img src="./assets/rzy-badge-ai-claude-code.svg" height="30" alt="Claude Code" title="Claude Code" />
+<img src="./assets/rzy-badge-ai-grok-build.svg" height="30" alt="Grok Build" title="Grok Build" />
 </p>
 
 <h2 id="rzy-section-03"><img src="./assets/rzy-section-03.svg" width="100%" alt="03 // AI EXPERTISE" /></h2>
