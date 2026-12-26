@@ -133,7 +133,7 @@ def badge(name: str, color: str, source: Path, is_ai: bool) -> str:
     plate = ('<rect x="8" y="5" width="24" height="22" rx="2" fill="#DCE6EF"/>'
              if name in ('Next.js', 'GitHub', 'Three.js', 'Django',
                          'Django REST Framework', 'Bash', 'GSAP', 'SVG',
-                         'GitHub Pages', 'Cloudflare Pages', 'OpenCode', 'WebGL') else '')
+                         'GitHub Pages', 'Cloudflare Pages', 'OpenCode', 'WebGL', 'Rust') else '')
     text = color if is_ai else '#EAF1FF'
     body = (f'<path d="M6 1H{width-1}V25L{width-7} 31H1V6Z" '
             f'fill="#0A152C" stroke="{color}" stroke-width="1" stroke-opacity=".78"/>'

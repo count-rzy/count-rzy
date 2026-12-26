@@ -21,7 +21,7 @@ GROUPS=[('Frontend','frontend'),('Creative Engineering','creative'),
 class ReadmeTests(unittest.TestCase):
     def test_original_icons_preserved_byte_exact(self):
         self.assertEqual([len(MANIFEST['logo_groups'][k]) for k in
-                          [name for name, _ in GROUPS]], [9,4,8,4,12,12])
+                          [name for name, _ in GROUPS]], [9,4,9,4,12,12])
         for group,key in GROUPS:
             for item in MANIFEST['logo_groups'][group]:
                 s=re.sub(r'[^a-z0-9]+','-',item['name'].lower()).strip('-')
@@ -55,8 +55,8 @@ class ReadmeTests(unittest.TestCase):
                     self.assertNotIn(b'<circle cx="10" cy="10" r="9" fill="red"', raw)
 
     def test_compact_badges_and_category_header(self):
-        self.assertEqual(README.count('rzy-badge-'),49)
-        self.assertEqual(README.count('height="38" alt='),49)
+        self.assertEqual(README.count('rzy-badge-'),50)
+        self.assertEqual(README.count('height="38" alt='),50)
         for name in ('HTML5','Django REST Framework','Google Antigravity','Qwen'):
             self.assertIn(f'alt="{name}"',README)
         for file in (ROOT/'assets').glob('rzy-badge-*.svg'):
@@ -75,7 +75,7 @@ class ReadmeTests(unittest.TestCase):
         expected = {
             'Frontend': ['HTML5','CSS3','JavaScript','TypeScript','React','Next.js','Sass','Vite','Tailwind CSS'],
             'Creative Engineering': ['Three.js','GSAP','SVG','WebGL'],
-            'Backend & Data': ['Python','Django','Django REST Framework','PostgreSQL','Node.js','SQL','SQLite','REST API'],
+            'Backend & Data': ['Python','Django','Django REST Framework','PostgreSQL','Node.js','SQL','SQLite','REST API','Rust'],
             'Deployment & CI/CD': ['Docker','GitHub Actions','GitHub Pages','Cloudflare Pages'],
             'Tools': ['Git','GitHub','VS Code','Postman','Playwright','Figma','Bash','Neovim','PowerShell','GitHub CLI','npm','ESLint'],
             'AI Tools': ['Cursor IDE','ChatGPT','Codex','Claude','Claude Code','Grok','Gemini','Google Antigravity','Kimi','Qwen','OpenCode','Grok Build']

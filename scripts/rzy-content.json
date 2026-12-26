@@ -88,6 +88,10 @@
       {
         "name": "REST API",
         "tag": "<img align=\"center\" alt=\"REST API\" title=\"REST API\" width=\"38\" height=\"38\" src=\"./assets/rzy-logo-source/backend-rest-api.svg\" />"
+      },
+      {
+        "name": "Rust",
+        "tag": "<img align=\"center\" alt=\"Rust\" title=\"Rust\" width=\"38\" height=\"38\" src=\"https://raw.githubusercontent.com/devicons/devicon/master/icons/rust/rust-original.svg\" />"
       }
     ],
     "Deployment & CI/CD": [

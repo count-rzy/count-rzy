@@ -48,6 +48,7 @@
 <img src="./assets/rzy-badge-backend-sql.svg" height="38" alt="SQL" title="SQL" />
 <img src="./assets/rzy-badge-backend-sqlite.svg" height="38" alt="SQLite" title="SQLite" />
 <img src="./assets/rzy-badge-backend-rest-api.svg" height="38" alt="REST API" title="REST API" />
+<img src="./assets/rzy-badge-backend-rust.svg" height="38" alt="Rust" title="Rust" />
 </p>
 
 <img src="./assets/rzy-category-deployment.svg" width="100%" alt="Deployment &amp; CI/CD" />
